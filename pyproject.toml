@@ -1,0 +1,28 @@
+# One environment for the whole application. `uv run safemob.py demo` sets it up by itself.
+[project]
+name = "safemob"
+version = "1.0.0"
+description = "Road hazard detection: car software, backend, reports and web application"
+requires-python = ">=3.11"
+dependencies = [
+    "safemob-backend",
+    "safemob-mcp",
+    "websockets>=13.1",
+    "pyserial>=3.5",
+    "opencv-python-headless>=4.9",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+vision = ["ultralytics>=8.4"]       # only to run YOLO on this computer. About 1 GB
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema[format]>=4.23", "referencing>=0.35", "pyyaml>=6", "openapi-spec-validator>=0.7"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+safemob-backend = { path = "services/backend", editable = true }
+safemob-mcp = { path = "services/mcp", editable = true }
+safemob-maps = { path = "services/maps", editable = true }

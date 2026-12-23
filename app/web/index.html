@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeMob</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SafeMob</h1>
+  <p id="mode" class="chip warn" hidden></p>
+  <div class="links">
+    <span id="car-link" class="chip off" role="status">Car: not connected</span>
+    <span id="map-link" class="chip off" role="status">Map data: loading</span>
+    <button id="sound" type="button" aria-pressed="false">Turn sound on</button>
+    <button id="connection" type="button">Connection</button>
+  </div>
+</header>
+<div id="alert" role="alert" hidden></div>
+<main>
+  <section id="hazards" aria-label="Hazards, most severe first">
+    <div class="filters">
+      <label>Severity <select id="severity"><option value="">All</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select></label>
+      <label>Status <select id="status"><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option><option value="resolved">Resolved</option><option value="">All</option></select></label>
+      <label>Type <select id="type"><option value="">All</option></select></label>
+    </div>
+    <p id="count" role="status">Loading hazards</p>
+    <ol id="list"></ol>
+  </section>
+  <section id="map-area" aria-label="Map">
+    <div id="map"></div>
+    <p id="map-error" hidden>The map could not load. The hazard list and live alerts still work.</p>
+    <button id="follow" type="button" aria-pressed="true" hidden>Following car</button>
+    <article id="detail" tabindex="-1" hidden></article>
+  </section>
+  <section id="live" aria-label="Live from the car">
+    <h2>Live from the car</h2>
+    <p id="live-state">Waiting for the car</p>
+    <img id="camera" alt="Camera picture with detected hazards" hidden>
+    <p id="speed"><strong>--</strong> km/h</p>
+    <dl id="readings"></dl>
+    <h2>Sensors</h2>
+    <ul id="sensors"><li>No sensor report yet</li></ul>
+    <h2>Recent alerts</h2>
+    <ol id="recent"><li class="empty">None yet</li></ol>
+  </section>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Connection</h2>
+    <label>Access code <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <p>It is APP_TOKEN in the .env file on the computer that runs SafeMob. That computer signs in by itself.</p>
+    <label>Car address <input id="stream" placeholder="ws://192.168.1.50:8766" autocomplete="off" spellcheck="false" inputmode="url"></label>
+    <p>The Jetson's address on the same Wi-Fi or hotspot.</p>
+    <p id="settings-error" role="alert"></p>
+    <div class="buttons"><button value="cancel" formnovalidate>Cancel</button><button id="save" value="save" class="primary">Save</button></div>
+  </form>
+</dialog>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

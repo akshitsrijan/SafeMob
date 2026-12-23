@@ -1,0 +1,106 @@
+{
+ "target_precision": 0.9,
+ "f1_optimal": {
+  "precision": 0.7891808567611738,
+  "recall": 0.6562769883421461,
+  "mAP50": 0.7098723861671431,
+  "mAP50_95": 0.4633134477705583
+ },
+ "global_threshold": {
+  "conf": 0.532,
+  "precision": 0.9002,
+  "recall": 0.533,
+  "reached_target": true
+ },
+ "per_class": {
+  "pothole": {
+   "conf": 0.668,
+   "precision": 0.9009,
+   "recall": 0.3806,
+   "reached_target": true
+  },
+  "speed_bump": {
+   "conf": 0.229,
+   "precision": 0.9016,
+   "recall": 0.926,
+   "reached_target": true
+  },
+  "manhole_cover": {
+   "conf": 0.538,
+   "precision": 0.9001,
+   "recall": 0.7702,
+   "reached_target": true
+  },
+  "open_manhole": {
+   "conf": 0.266,
+   "precision": 0.9003,
+   "recall": 0.8853,
+   "reached_target": true
+  },
+  "waterlogging": {
+   "conf": 0.58,
+   "precision": 0.9006,
+   "recall": 0.6899,
+   "reached_target": true
+  },
+  "debris": {
+   "conf": 0.834,
+   "precision": 0.9092,
+   "recall": 0.0116,
+   "reached_target": true
+  },
+  "rock": {
+   "conf": 0.648,
+   "precision": 0.9002,
+   "recall": 0.2743,
+   "reached_target": true
+  },
+  "fallen_tree": {
+   "conf": 0.712,
+   "precision": 0.9023,
+   "recall": 0.0743,
+   "reached_target": true
+  },
+  "work_zone": {
+   "conf": 0.426,
+   "precision": 0.9005,
+   "recall": 0.4883,
+   "reached_target": true
+  },
+  "pedestrian": {
+   "conf": 0.472,
+   "precision": 0.9,
+   "recall": 0.3142,
+   "reached_target": true
+  },
+  "two_wheeler": {
+   "conf": 0.424,
+   "precision": 0.9001,
+   "recall": 0.5132,
+   "reached_target": true
+  },
+  "vehicle": {
+   "conf": 0.348,
+   "precision": 0.9001,
+   "recall": 0.6145,
+   "reached_target": true
+  },
+  "animal_large": {
+   "conf": 0.415,
+   "precision": 0.9002,
+   "recall": 0.5592,
+   "reached_target": true
+  },
+  "animal_small": {
+   "conf": 0.369,
+   "precision": 0.9001,
+   "recall": 0.7858,
+   "reached_target": true
+  }
+ },
+ "per_class_thresholds_mean": {
+  "precision": 0.9012,
+  "recall": 0.5205
+ },
+ "note": "Lowest confidence that reached 90% precision on the validation set. There was no separate test set."
+}

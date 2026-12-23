@@ -12,5 +12,10 @@ build/
 *.db
 *.sqlite*
 *.pt
+!models/*.pt
 .pgdata/
 kampung-outbox/
+.local/
+*.engine
+*.onnx
+*.sqlite-*
