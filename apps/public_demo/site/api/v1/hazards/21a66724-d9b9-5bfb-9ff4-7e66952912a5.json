@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.217875,
+   28.626235
+  ]
+ },
+ "properties": {
+  "hazard_id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+  "hazard_class": "debris",
+  "kind": "static",
+  "status": "unconfirmed",
+  "severity": {
+   "level": "low",
+   "reason": "mock: debris"
+  },
+  "confidence": {
+   "vision": 0.58,
+   "fused": 0.58
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 244.9,
+  "imu_confirmed": false,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T08:51:00.000Z",
+  "last_seen_at": "2026-12-20T08:51:00.000Z",
+  "updated_at": "2026-12-20T08:56:00.000Z",
+  "place_name": "Tolstoy Marg",
+  "has_report": true,
+  "severity_rank": 15
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "f9fabe15-1ffa-5747-8e86-ae59383ee7c0",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T08:51:00.000Z",
+   "hazard_class": "debris",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.58,
+    "fused": 0.58
+   },
+   "severity": {
+    "level": "low",
+    "reason": "mock: debris"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.626235,
+    "lon": 77.217875,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 244.9,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "71f04905-62c4-538c-a7ec-466cf30dbf53",
+  "hazard_id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+  "created_at": "2026-12-20T08:56:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "debris",
+   "severity": {
+    "level": "low",
+    "reason": "mock: debris"
+   },
+   "confidence": {
+    "vision": 0.58,
+    "fused": 0.58
+   },
+   "status": "unconfirmed",
+   "location": {
+    "lat": 28.626235,
+    "lon": 77.217875,
+    "accuracy_m": 4.0,
+    "place_name": "Tolstoy Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: debris on Tolstoy Marg, low severity, unconfirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Check on the next routine visit."
+ }
+}

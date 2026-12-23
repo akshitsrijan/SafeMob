@@ -1,0 +1,671 @@
+{
+ "type": "FeatureCollection",
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "attribution": "Road shapes © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+ "truncated": false,
+ "features": [
+  {
+   "type": "Feature",
+   "id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.214895,
+     28.626249
+    ]
+   },
+   "properties": {
+    "hazard_id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+    "hazard_class": "open_manhole",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "critical",
+     "reason": "mock: open drain or missing cover"
+    },
+    "confidence": {
+     "vision": 0.91,
+     "fused": 0.95
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 208.9,
+    "imu_confirmed": false,
+    "observation_count": 3,
+    "device_count": 3,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T12:05:00.000Z",
+    "last_seen_at": "2026-12-20T20:05:00.000Z",
+    "updated_at": "2026-12-20T20:10:00.000Z",
+    "place_name": "Sansad Marg",
+    "has_report": true,
+    "severity_rank": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.231781,
+     28.622595
+    ]
+   },
+   "properties": {
+    "hazard_id": "8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4",
+    "hazard_class": "open_manhole",
+    "kind": "static",
+    "status": "unconfirmed",
+    "severity": {
+     "level": "critical",
+     "reason": "mock: open drain or missing cover"
+    },
+    "confidence": {
+     "vision": 0.67,
+     "fused": 0.67
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 183.2,
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-21T02:38:00.000Z",
+    "last_seen_at": "2026-12-21T02:38:00.000Z",
+    "updated_at": "2026-12-21T02:43:00.000Z",
+    "place_name": "Copernicus Marg",
+    "has_report": true,
+    "severity_rank": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "df1d041a-465d-58f6-ba39-9c3fbd0d5595",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.228016,
+     28.628058
+    ]
+   },
+   "properties": {
+    "hazard_id": "df1d041a-465d-58f6-ba39-9c3fbd0d5595",
+    "hazard_class": "fallen_tree",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "high",
+     "reason": "mock: fallen_tree, level is an assumption"
+    },
+    "confidence": {
+     "vision": 0.93,
+     "fused": 0.95
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 122.0,
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T16:56:00.000Z",
+    "last_seen_at": "2026-12-20T20:56:00.000Z",
+    "updated_at": "2026-12-20T21:01:00.000Z",
+    "place_name": "Barakhamba Road",
+    "has_report": true,
+    "severity_rank": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.218958,
+     28.621897
+    ]
+   },
+   "properties": {
+    "hazard_id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+    "hazard_class": "pothole",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "high",
+     "reason": "mock: depth 62 mm"
+    },
+    "confidence": {
+     "vision": 0.88,
+     "fused": 1.0
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 3.3,
+    "imu_confirmed": true,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T04:00:00.000Z",
+    "last_seen_at": "2026-12-20T08:00:00.000Z",
+    "updated_at": "2026-12-20T08:05:00.000Z",
+    "place_name": "Janpath",
+    "has_report": true,
+    "severity_rank": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "16550979-449c-5431-8053-a990e4429f76",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.223408,
+     28.617317
+    ]
+   },
+   "properties": {
+    "hazard_id": "16550979-449c-5431-8053-a990e4429f76",
+    "hazard_class": "pothole",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "high",
+     "reason": "mock: depth 55 mm"
+    },
+    "confidence": {
+     "vision": 0.85,
+     "fused": 0.95
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 123.6,
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-21T01:01:00.000Z",
+    "last_seen_at": "2026-12-21T01:01:00.000Z",
+    "updated_at": "2026-12-21T01:06:00.000Z",
+    "place_name": "Ashoka Road",
+    "has_report": true,
+    "severity_rank": 5
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.219092,
+     28.623958
+    ]
+   },
+   "properties": {
+    "hazard_id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+    "hazard_class": "speed_bump",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "high",
+     "reason": "mock: speed breaker, unmarked"
+    },
+    "confidence": {
+     "vision": 0.79,
+     "fused": 0.89
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 3.3,
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T05:37:00.000Z",
+    "last_seen_at": "2026-12-20T05:37:00.000Z",
+    "updated_at": "2026-12-20T05:42:00.000Z",
+    "place_name": "Janpath",
+    "has_report": true,
+    "severity_rank": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.21634,
+     28.625904
+    ]
+   },
+   "properties": {
+    "hazard_id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+    "hazard_class": "pothole",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: depth 34 mm"
+    },
+    "confidence": {
+     "vision": 0.83,
+     "fused": 0.93
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 284.4,
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T10:28:00.000Z",
+    "last_seen_at": "2026-12-20T10:28:00.000Z",
+    "updated_at": "2026-12-20T10:33:00.000Z",
+    "place_name": "Tolstoy Marg",
+    "has_report": true,
+    "severity_rank": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "6173d364-a842-5752-a001-5200282d8026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.230328,
+     28.626734
+    ]
+   },
+   "properties": {
+    "hazard_id": "6173d364-a842-5752-a001-5200282d8026",
+    "hazard_class": "pothole",
+    "kind": "static",
+    "status": "unconfirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: depth not measured, medium used until it is"
+    },
+    "confidence": {
+     "vision": 0.64,
+     "fused": 0.64
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 123.3,
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T18:33:00.000Z",
+    "last_seen_at": "2026-12-20T18:33:00.000Z",
+    "updated_at": "2026-12-20T18:38:00.000Z",
+    "place_name": "Barakhamba Road",
+    "has_report": true,
+    "severity_rank": 8
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "9938dd88-7c5b-5a79-960d-f8f54f96a476",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.220931,
+     28.618731
+    ]
+   },
+   "properties": {
+    "hazard_id": "9938dd88-7c5b-5a79-960d-f8f54f96a476",
+    "hazard_class": "speed_bump",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: speed breaker, marked"
+    },
+    "confidence": {
+     "vision": 0.9,
+     "fused": 1.0
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 123.5,
+    "imu_confirmed": true,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T23:24:00.000Z",
+    "last_seen_at": "2026-12-21T03:24:00.000Z",
+    "updated_at": "2026-12-21T03:29:00.000Z",
+    "place_name": "Ashoka Road",
+    "has_report": true,
+    "severity_rank": 9
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "6381185c-cce4-5b85-994c-b3e1e7142cdb",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.223067,
+     28.613236
+    ]
+   },
+   "properties": {
+    "hazard_id": "6381185c-cce4-5b85-994c-b3e1e7142cdb",
+    "hazard_class": "rock",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: rock"
+    },
+    "confidence": {
+     "vision": 0.81,
+     "fused": 0.83
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 93.1,
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-21T05:52:00.000Z",
+    "last_seen_at": "2026-12-21T09:52:00.000Z",
+    "updated_at": "2026-12-21T09:57:00.000Z",
+    "place_name": "Kartavya Path",
+    "has_report": true,
+    "severity_rank": 10
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "5a04ba0d-0394-53c0-81b5-f832e35d42c5",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.225021,
+     28.62358
+    ]
+   },
+   "properties": {
+    "hazard_id": "5a04ba0d-0394-53c0-81b5-f832e35d42c5",
+    "hazard_class": "rock",
+    "kind": "static",
+    "status": "unconfirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: rock"
+    },
+    "confidence": {
+     "vision": 0.72,
+     "fused": 0.72
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 153.1,
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T21:47:00.000Z",
+    "last_seen_at": "2026-12-20T21:47:00.000Z",
+    "updated_at": "2026-12-20T21:52:00.000Z",
+    "place_name": "Kasturba Gandhi Marg",
+    "has_report": true,
+    "severity_rank": 11
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.224127,
+     28.625171
+    ]
+   },
+   "properties": {
+    "hazard_id": "bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7",
+    "hazard_class": "work_zone",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: work_zone, level is an assumption"
+    },
+    "confidence": {
+     "vision": 0.87,
+     "fused": 0.89
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 153.2,
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T20:10:00.000Z",
+    "last_seen_at": "2026-12-21T00:10:00.000Z",
+    "updated_at": "2026-12-21T00:15:00.000Z",
+    "place_name": "Kasturba Gandhi Marg",
+    "has_report": true,
+    "severity_rank": 12
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.214115,
+     28.625082
+    ]
+   },
+   "properties": {
+    "hazard_id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+    "hazard_class": "waterlogging",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "medium",
+     "reason": "mock: waterlogging, level is an assumption"
+    },
+    "confidence": {
+     "vision": 0.76,
+     "fused": 0.78
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 213.6,
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T13:42:00.000Z",
+    "last_seen_at": "2026-12-20T17:42:00.000Z",
+    "updated_at": "2026-12-20T17:47:00.000Z",
+    "place_name": "Sansad Marg",
+    "has_report": true,
+    "severity_rank": 13
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "df985418-790e-53b3-9c27-2de28bf3f809",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.213382,
+     28.624116
+    ]
+   },
+   "properties": {
+    "hazard_id": "df985418-790e-53b3-9c27-2de28bf3f809",
+    "hazard_class": "pothole",
+    "kind": "static",
+    "status": "confirmed",
+    "severity": {
+     "level": "low",
+     "reason": "mock: depth 18 mm"
+    },
+    "confidence": {
+     "vision": 0.69,
+     "fused": 0.79
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 213.6,
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T15:19:00.000Z",
+    "last_seen_at": "2026-12-20T15:19:00.000Z",
+    "updated_at": "2026-12-20T15:24:00.000Z",
+    "place_name": "Sansad Marg",
+    "has_report": true,
+    "severity_rank": 14
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.217875,
+     28.626235
+    ]
+   },
+   "properties": {
+    "hazard_id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+    "hazard_class": "debris",
+    "kind": "static",
+    "status": "unconfirmed",
+    "severity": {
+     "level": "low",
+     "reason": "mock: debris"
+    },
+    "confidence": {
+     "vision": 0.58,
+     "fused": 0.58
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 244.9,
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T08:51:00.000Z",
+    "last_seen_at": "2026-12-20T08:51:00.000Z",
+    "updated_at": "2026-12-20T08:56:00.000Z",
+    "place_name": "Tolstoy Marg",
+    "has_report": true,
+    "severity_rank": 15
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "00470351-0964-5cf5-9b62-1ef787716983",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2192,
+     28.625607
+    ]
+   },
+   "properties": {
+    "hazard_id": "00470351-0964-5cf5-9b62-1ef787716983",
+    "hazard_class": "manhole_cover",
+    "kind": "static",
+    "status": "unconfirmed",
+    "severity": {
+     "level": "low",
+     "reason": "mock: manhole_cover, level is an assumption"
+    },
+    "confidence": {
+     "vision": 0.71,
+     "fused": 0.71
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 3.3,
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-20T07:14:00.000Z",
+    "last_seen_at": "2026-12-20T07:14:00.000Z",
+    "updated_at": "2026-12-20T07:19:00.000Z",
+    "place_name": "Janpath",
+    "has_report": true,
+    "severity_rank": 16
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "3b873333-0ac5-58bc-82d8-83361a7c79ab",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.231566,
+     28.619212
+    ]
+   },
+   "properties": {
+    "hazard_id": "3b873333-0ac5-58bc-82d8-83361a7c79ab",
+    "hazard_class": "debris",
+    "kind": "static",
+    "status": "resolved",
+    "severity": {
+     "level": "low",
+     "reason": "mock: debris"
+    },
+    "confidence": {
+     "vision": 0.62,
+     "fused": 0.64
+    },
+    "accuracy_m": 4.0,
+    "heading_deg": 183.2,
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2,
+    "sources": [
+     "mock"
+    ],
+    "first_seen_at": "2026-12-21T04:15:00.000Z",
+    "last_seen_at": "2026-12-21T08:15:00.000Z",
+    "updated_at": "2026-12-21T08:20:00.000Z",
+    "place_name": "Copernicus Marg",
+    "has_report": true,
+    "severity_rank": 17
+   }
+  }
+ ]
+}

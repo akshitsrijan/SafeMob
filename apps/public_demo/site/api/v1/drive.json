@@ -1,0 +1,480 @@
+{
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "source": "mock",
+ "length_m": 1539.8,
+ "route": [
+  {
+   "at_m": 0.0,
+   "lat": 28.6204246,
+   "lon": 77.2188628,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 33.2,
+   "lat": 28.6207224,
+   "lon": 77.2188821,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 94.0,
+   "lat": 28.621269,
+   "lon": 77.2189177,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 109.4,
+   "lat": 28.6214073,
+   "lon": 77.2189266,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 190.9,
+   "lat": 28.6221388,
+   "lon": 77.2189742,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 225.4,
+   "lat": 28.6224484,
+   "lon": 77.2189943,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 301.6,
+   "lat": 28.6231327,
+   "lon": 77.2190388,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 342.0,
+   "lat": 28.6234956,
+   "lon": 77.2190624,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 428.9,
+   "lat": 28.6242755,
+   "lon": 77.219113,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 446.2,
+   "lat": 28.624431,
+   "lon": 77.2191231,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 452.6,
+   "lat": 28.624488,
+   "lon": 77.2191268,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 470.6,
+   "lat": 28.6246501,
+   "lon": 77.2191374,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 498.9,
+   "lat": 28.6249036,
+   "lon": 77.2191539,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 528.0,
+   "lat": 28.6251657,
+   "lon": 77.2191709,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 549.7,
+   "lat": 28.6253602,
+   "lon": 77.2191835,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 631.1,
+   "lat": 28.6260908,
+   "lon": 77.219231,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 645.4,
+   "lat": 28.6262191,
+   "lon": 77.2192393,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 655.9,
+   "lat": 28.6263138,
+   "lon": 77.2192455,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 667.6,
+   "lat": 28.6263181,
+   "lon": 77.2191257,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 667.9,
+   "lat": 28.6263183,
+   "lon": 77.2191226,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 687.7,
+   "lat": 28.6263256,
+   "lon": 77.21892,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 751.9,
+   "lat": 28.6263494,
+   "lon": 77.2182626,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 758.0,
+   "lat": 28.6263413,
+   "lon": 77.2182015,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 766.4,
+   "lat": 28.6263189,
+   "lon": 77.2181184,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 781.1,
+   "lat": 28.6262766,
+   "lon": 77.2179764,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 786.2,
+   "lat": 28.6262569,
+   "lon": 77.2179285,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 824.6,
+   "lat": 28.6261109,
+   "lon": 77.2175727,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 855.4,
+   "lat": 28.6259858,
+   "lon": 77.2172912,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 879.8,
+   "lat": 28.6259065,
+   "lon": 77.2170578,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 902.0,
+   "lat": 28.6258669,
+   "lon": 77.2168349,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 914.1,
+   "lat": 28.6258582,
+   "lon": 77.2167112,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 925.1,
+   "lat": 28.6258602,
+   "lon": 77.2165985,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 934.6,
+   "lat": 28.62587,
+   "lon": 77.216502,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 943.4,
+   "lat": 28.6258869,
+   "lon": 77.2164138,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 954.8,
+   "lat": 28.6259123,
+   "lon": 77.2163008,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 964.4,
+   "lat": 28.6259396,
+   "lon": 77.2162069,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 975.9,
+   "lat": 28.6259806,
+   "lon": 77.2160996,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 984.0,
+   "lat": 28.6260152,
+   "lon": 77.2160262,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 993.2,
+   "lat": 28.6260595,
+   "lon": 77.2159468,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 998.5,
+   "lat": 28.6260917,
+   "lon": 77.2159061,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1003.4,
+   "lat": 28.6261306,
+   "lon": 77.2158836,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1010.6,
+   "lat": 28.6261922,
+   "lon": 77.2158602,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1039.3,
+   "lat": 28.6264459,
+   "lon": 77.2158059,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1052.0,
+   "lat": 28.6265581,
+   "lon": 77.2157843,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1059.9,
+   "lat": 28.6266257,
+   "lon": 77.215759,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1067.5,
+   "lat": 28.6266857,
+   "lon": 77.2157201,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1073.8,
+   "lat": 28.6267223,
+   "lon": 77.2156713,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1099.7,
+   "lat": 28.6268539,
+   "lon": 77.2154528,
+   "speed_mps": 4.0
+  },
+  {
+   "at_m": 1109.7,
+   "lat": 28.6269024,
+   "lon": 77.2153661,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1117.2,
+   "lat": 28.6268468,
+   "lon": 77.2153221,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1143.9,
+   "lat": 28.6266478,
+   "lon": 77.2151697,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1165.2,
+   "lat": 28.6264888,
+   "lon": 77.215048,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1167.2,
+   "lat": 28.6264736,
+   "lon": 77.2150364,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1188.0,
+   "lat": 28.6263101,
+   "lon": 77.2149337,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1247.7,
+   "lat": 28.62584,
+   "lon": 77.2146385,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1266.5,
+   "lat": 28.6256919,
+   "lon": 77.2145456,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1330.2,
+   "lat": 28.6252021,
+   "lon": 77.2142058,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1394.5,
+   "lat": 28.6247208,
+   "lon": 77.2138409,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1456.9,
+   "lat": 28.624254,
+   "lon": 77.213487,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1498.4,
+   "lat": 28.623943,
+   "lon": 77.2132512,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1519.0,
+   "lat": 28.6237755,
+   "lon": 77.2131615,
+   "speed_mps": 8.0
+  },
+  {
+   "at_m": 1539.8,
+   "lat": 28.6235884,
+   "lon": 77.2131594,
+   "speed_mps": 8.0
+  }
+ ],
+ "alerts": [
+  {
+   "at_m": 154.0,
+   "hazard_id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: depth 62 mm; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "high"
+  },
+  {
+   "at_m": 383.5,
+   "hazard_id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+   "hazard_class": "speed_bump",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: speed breaker, unmarked; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "high"
+  },
+  {
+   "at_m": 567.2,
+   "hazard_id": "00470351-0964-5cf5-9b62-1ef787716983",
+   "hazard_class": "manhole_cover",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: manhole_cover, level is an assumption; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "low"
+  },
+  {
+   "at_m": 782.1,
+   "hazard_id": "21a66724-d9b9-5bfb-9ff4-7e66952912a5",
+   "hazard_class": "debris",
+   "kind": "static",
+   "alert": {
+    "level": "low",
+    "reason": "mock: debris"
+   },
+   "map_level": "low"
+  },
+  {
+   "at_m": 800.7,
+   "hazard_id": null,
+   "hazard_class": "animal_large",
+   "kind": "dynamic",
+   "alert": {
+    "level": "high",
+    "reason": "mock: animal_large in or near the lane"
+   },
+   "map_level": null
+  },
+  {
+   "at_m": 940.9,
+   "hazard_id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "alert": {
+    "level": "medium",
+    "reason": "mock: depth 34 mm"
+   },
+   "map_level": "medium"
+  },
+  {
+   "at_m": 1185.7,
+   "hazard_id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+   "hazard_class": "open_manhole",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "critical"
+  },
+  {
+   "at_m": 1336.3,
+   "hazard_id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+   "hazard_class": "waterlogging",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: waterlogging, level is an assumption; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "medium"
+  },
+  {
+   "at_m": 1465.3,
+   "hazard_id": "df985418-790e-53b3-9c27-2de28bf3f809",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "alert": {
+    "level": "critical",
+    "reason": "mock: depth 18 mm; in path at 10.0 m, about 18.4 m needed to stop"
+   },
+   "map_level": "low"
+  }
+ ]
+}

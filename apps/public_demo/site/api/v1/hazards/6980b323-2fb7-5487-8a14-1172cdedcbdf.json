@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.214115,
+   28.625082
+  ]
+ },
+ "properties": {
+  "hazard_id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+  "hazard_class": "waterlogging",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: waterlogging, level is an assumption"
+  },
+  "confidence": {
+   "vision": 0.76,
+   "fused": 0.78
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 213.6,
+  "imu_confirmed": false,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T13:42:00.000Z",
+  "last_seen_at": "2026-12-20T17:42:00.000Z",
+  "updated_at": "2026-12-20T17:47:00.000Z",
+  "place_name": "Sansad Marg",
+  "has_report": true,
+  "severity_rank": 13
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "40f60bd9-d60d-542f-9435-579c2377d1ce",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-20T17:42:00.000Z",
+   "hazard_class": "waterlogging",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.76,
+    "fused": 0.78
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: waterlogging, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625082,
+    "lon": 77.214115,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 213.6,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "8ffb2de8-3148-5e7c-be1a-e02899161b86",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T13:42:00.000Z",
+   "hazard_class": "waterlogging",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.76,
+    "fused": 0.78
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: waterlogging, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625082,
+    "lon": 77.214115,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 213.6,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "55984724-1f77-5082-9a62-d42225869b03",
+  "hazard_id": "6980b323-2fb7-5487-8a14-1172cdedcbdf",
+  "created_at": "2026-12-20T17:47:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "waterlogging",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: waterlogging, level is an assumption"
+   },
+   "confidence": {
+    "vision": 0.76,
+    "fused": 0.78
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.625082,
+    "lon": 77.214115,
+    "accuracy_m": 4.0,
+    "place_name": "Sansad Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: waterlogging on Sansad Marg, medium severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

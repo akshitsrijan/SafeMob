@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.21634,
+   28.625904
+  ]
+ },
+ "properties": {
+  "hazard_id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+  "hazard_class": "pothole",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: depth 34 mm"
+  },
+  "confidence": {
+   "vision": 0.83,
+   "fused": 0.93
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 284.4,
+  "imu_confirmed": true,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T10:28:00.000Z",
+  "last_seen_at": "2026-12-20T10:28:00.000Z",
+  "updated_at": "2026-12-20T10:33:00.000Z",
+  "place_name": "Tolstoy Marg",
+  "has_report": true,
+  "severity_rank": 7
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "fa7ee7ed-13b3-5fad-824b-572e474fded1",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T10:28:00.000Z",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.83,
+    "fused": 0.93
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: depth 34 mm"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625904,
+    "lon": 77.21634,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 284.4,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "f536b64f-22ee-5680-9275-81acf5799395",
+  "hazard_id": "6a9afb4d-efcd-53aa-a50f-1344fdff92b0",
+  "created_at": "2026-12-20T10:33:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "pothole",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: depth 34 mm"
+   },
+   "confidence": {
+    "vision": 0.83,
+    "fused": 0.93
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.625904,
+    "lon": 77.21634,
+    "accuracy_m": 4.0,
+    "place_name": "Tolstoy Marg"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: pothole on Tolstoy Marg, medium severity, confirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

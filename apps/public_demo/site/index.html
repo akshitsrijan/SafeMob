@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeMob open hazard map (demo)</title>
+<meta name="description" content="Demonstration of a public road hazard service. All data is invented.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ffd23f' stroke='%2317222b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="notice"><strong>Demonstration only.</strong> Every hazard, car and report here is invented. Not a government service. Do not use it for driving.</p>
+<header>
+  <h1>SafeMob open hazard map</h1>
+  <button id="drive" type="button" disabled>Simulate a drive</button>
+</header>
+<main>
+  <section id="panel" aria-label="Hazards ranked by severity">
+    <div class="filters">
+      <label>Severity <select id="severity"><option value="">All</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select></label>
+      <label>Status <select id="status"><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unconfirmed">Unconfirmed</option><option value="resolved">Resolved</option><option value="">All</option></select></label>
+      <label>Type <select id="type"><option value="">All</option></select></label>
+    </div>
+    <p id="count" role="status">Loading hazards</p>
+    <ol id="list"></ol>
+  </section>
+  <section id="map-area" aria-label="Map">
+    <div id="map"></div>
+    <p id="map-error" hidden>The map could not load. The ranked list and data files still work.</p>
+    <div id="alert" role="alert" hidden></div>
+    <article id="detail" tabindex="-1" hidden></article>
+  </section>
+</main>
+<section id="data">
+  <h2>Public data files</h2>
+  <p>Free to read from any website or script. No account or token is needed.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><a href="api/v1/hazards.geojson">api/v1/hazards.geojson</a></td><td>All hazards with coordinates, ranked by severity</td></tr>
+      <tr><td><a href="api/v1/hazards.csv">api/v1/hazards.csv</a></td><td>The same hazards as a spreadsheet</td></tr>
+      <tr><td><code>api/v1/hazards/{hazard_id}.json</code></td><td>One hazard with its sightings and report</td></tr>
+      <tr><td><a href="api/v1/severity-ranking.json">api/v1/severity-ranking.json</a></td><td>How hazard types are ranked</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="scroll"><code id="example"></code></pre>
+  <h2>How severity is ranked</h2>
+  <p>Open hazards come first, ordered by severity level, then hazard type, then confirmed before unconfirmed, then confidence. This is a starting order and has not been calibrated on real drives.</p>
+  <ol id="ranking"></ol>
+  <p>During a drive, an alert becomes critical if the car may not be able to stop in time. The map always shows the severity of the hazard itself.</p>
+</section>
+<footer>Road shapes and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map tiles by <a href="https://openfreemap.org">OpenFreeMap</a>.</footer>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

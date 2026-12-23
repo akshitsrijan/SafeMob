@@ -1,0 +1,18 @@
+severity_rank,hazard_id,hazard_class,severity,status,confidence,lat,lon,accuracy_m,road,last_seen_at,source
+1,da7f69a3-266d-56d5-ab02-24e225ff8750,open_manhole,critical,confirmed,0.95,28.626249,77.214895,4.0,Sansad Marg,2026-12-20T20:05:00.000Z,mock
+2,8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4,open_manhole,critical,unconfirmed,0.67,28.622595,77.231781,4.0,Copernicus Marg,2026-12-21T02:38:00.000Z,mock
+3,df1d041a-465d-58f6-ba39-9c3fbd0d5595,fallen_tree,high,confirmed,0.95,28.628058,77.228016,4.0,Barakhamba Road,2026-12-20T20:56:00.000Z,mock
+4,59a91348-87bf-5d8d-8f63-d4437ef6f984,pothole,high,confirmed,1.0,28.621897,77.218958,4.0,Janpath,2026-12-20T08:00:00.000Z,mock
+5,16550979-449c-5431-8053-a990e4429f76,pothole,high,confirmed,0.95,28.617317,77.223408,4.0,Ashoka Road,2026-12-21T01:01:00.000Z,mock
+6,3d839d6d-98d2-5efb-b273-8d9864bf4040,speed_bump,high,confirmed,0.89,28.623958,77.219092,4.0,Janpath,2026-12-20T05:37:00.000Z,mock
+7,6a9afb4d-efcd-53aa-a50f-1344fdff92b0,pothole,medium,confirmed,0.93,28.625904,77.21634,4.0,Tolstoy Marg,2026-12-20T10:28:00.000Z,mock
+8,6173d364-a842-5752-a001-5200282d8026,pothole,medium,unconfirmed,0.64,28.626734,77.230328,4.0,Barakhamba Road,2026-12-20T18:33:00.000Z,mock
+9,9938dd88-7c5b-5a79-960d-f8f54f96a476,speed_bump,medium,confirmed,1.0,28.618731,77.220931,4.0,Ashoka Road,2026-12-21T03:24:00.000Z,mock
+10,6381185c-cce4-5b85-994c-b3e1e7142cdb,rock,medium,confirmed,0.83,28.613236,77.223067,4.0,Kartavya Path,2026-12-21T09:52:00.000Z,mock
+11,5a04ba0d-0394-53c0-81b5-f832e35d42c5,rock,medium,unconfirmed,0.72,28.62358,77.225021,4.0,Kasturba Gandhi Marg,2026-12-20T21:47:00.000Z,mock
+12,bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7,work_zone,medium,confirmed,0.89,28.625171,77.224127,4.0,Kasturba Gandhi Marg,2026-12-21T00:10:00.000Z,mock
+13,6980b323-2fb7-5487-8a14-1172cdedcbdf,waterlogging,medium,confirmed,0.78,28.625082,77.214115,4.0,Sansad Marg,2026-12-20T17:42:00.000Z,mock
+14,df985418-790e-53b3-9c27-2de28bf3f809,pothole,low,confirmed,0.79,28.624116,77.213382,4.0,Sansad Marg,2026-12-20T15:19:00.000Z,mock
+15,21a66724-d9b9-5bfb-9ff4-7e66952912a5,debris,low,unconfirmed,0.58,28.626235,77.217875,4.0,Tolstoy Marg,2026-12-20T08:51:00.000Z,mock
+16,00470351-0964-5cf5-9b62-1ef787716983,manhole_cover,low,unconfirmed,0.71,28.625607,77.2192,4.0,Janpath,2026-12-20T07:14:00.000Z,mock
+17,3b873333-0ac5-58bc-82d8-83361a7c79ab,debris,low,resolved,0.64,28.619212,77.231566,4.0,Copernicus Marg,2026-12-21T08:15:00.000Z,mock

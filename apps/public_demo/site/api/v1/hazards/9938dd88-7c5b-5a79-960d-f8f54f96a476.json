@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "9938dd88-7c5b-5a79-960d-f8f54f96a476",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.220931,
+   28.618731
+  ]
+ },
+ "properties": {
+  "hazard_id": "9938dd88-7c5b-5a79-960d-f8f54f96a476",
+  "hazard_class": "speed_bump",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: speed breaker, marked"
+  },
+  "confidence": {
+   "vision": 0.9,
+   "fused": 1.0
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 123.5,
+  "imu_confirmed": true,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T23:24:00.000Z",
+  "last_seen_at": "2026-12-21T03:24:00.000Z",
+  "updated_at": "2026-12-21T03:29:00.000Z",
+  "place_name": "Ashoka Road",
+  "has_report": true,
+  "severity_rank": 9
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "43d49c47-df8d-509d-811f-e3df4f9f8f4f",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-21T03:24:00.000Z",
+   "hazard_class": "speed_bump",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.9,
+    "fused": 1.0
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: speed breaker, marked"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.618731,
+    "lon": 77.220931,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 123.5,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "d7016101-5acd-5c40-83b7-df4825f33361",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T23:24:00.000Z",
+   "hazard_class": "speed_bump",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.9,
+    "fused": 1.0
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: speed breaker, marked"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.618731,
+    "lon": 77.220931,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 123.5,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "2db9a021-fae2-5a88-acc2-11e98f12db90",
+  "hazard_id": "9938dd88-7c5b-5a79-960d-f8f54f96a476",
+  "created_at": "2026-12-21T03:29:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "speed_bump",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: speed breaker, marked"
+   },
+   "confidence": {
+    "vision": 0.9,
+    "fused": 1.0
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.618731,
+    "lon": 77.220931,
+    "accuracy_m": 4.0,
+    "place_name": "Ashoka Road"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: speed bump on Ashoka Road, medium severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

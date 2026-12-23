@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Safemob API
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Contract for Safemob services. See README.md in this folder for the rules behind it.
     `x-owner` names the agent that implements each endpoint.
@@ -572,6 +572,16 @@ components:
             type: { const: hazard }
             sent_at: { type: string, format: date-time }
             data: { $ref: '#/components/schemas/HazardObservation' }
+            alert:
+              x-additive: true
+              type: object
+              description: >
+                Severity for this car at its current speed. Critical when it may not be able to stop
+                in time. `data.severity` stays the hazard's own level, which is what the map stores.
+              required: [level, reason]
+              properties:
+                level: { $ref: '#/components/schemas/SeverityLevel' }
+                reason: { type: string }
         - type: object
           required: [type, sent_at, data]
           properties:

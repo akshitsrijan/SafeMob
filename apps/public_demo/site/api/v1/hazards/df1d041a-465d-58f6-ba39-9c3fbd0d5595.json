@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "df1d041a-465d-58f6-ba39-9c3fbd0d5595",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.228016,
+   28.628058
+  ]
+ },
+ "properties": {
+  "hazard_id": "df1d041a-465d-58f6-ba39-9c3fbd0d5595",
+  "hazard_class": "fallen_tree",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "high",
+   "reason": "mock: fallen_tree, level is an assumption"
+  },
+  "confidence": {
+   "vision": 0.93,
+   "fused": 0.95
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 122.0,
+  "imu_confirmed": false,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T16:56:00.000Z",
+  "last_seen_at": "2026-12-20T20:56:00.000Z",
+  "updated_at": "2026-12-20T21:01:00.000Z",
+  "place_name": "Barakhamba Road",
+  "has_report": true,
+  "severity_rank": 3
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "5205ebd3-4617-5114-8fc6-769abae645ad",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-20T20:56:00.000Z",
+   "hazard_class": "fallen_tree",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.93,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: fallen_tree, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.628058,
+    "lon": 77.228016,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 122.0,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "4133506a-2698-5798-bb41-28dd2d4f35df",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T16:56:00.000Z",
+   "hazard_class": "fallen_tree",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.93,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: fallen_tree, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.628058,
+    "lon": 77.228016,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 122.0,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "7bfeb902-449c-5b8b-afc3-403e8a7e58ae",
+  "hazard_id": "df1d041a-465d-58f6-ba39-9c3fbd0d5595",
+  "created_at": "2026-12-20T21:01:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "fallen_tree",
+   "severity": {
+    "level": "high",
+    "reason": "mock: fallen_tree, level is an assumption"
+   },
+   "confidence": {
+    "vision": 0.93,
+    "fused": 0.95
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.628058,
+    "lon": 77.228016,
+    "accuracy_m": 4.0,
+    "place_name": "Barakhamba Road"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: fallen tree on Barakhamba Road, high severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Inspect within a day."
+ }
+}

@@ -1,6 +1,6 @@
-# Safemob contracts, version 1
+# Safemob contracts, version 1.1
 
-Built from section 5 of `SAFEMOB_KAMPUNG_SESSION.md` and tagged `contracts-v1`. After the tag, any
+Built from section 5 of `SAFEMOB_KAMPUNG_SESSION.md` and tagged `contracts-v1`. Version 1.1 adds only `alert`. After the tag, any
 change needs a `CONTRACT-CHANGE` message to all leads and the user's approval.
 
 | File | Content |
@@ -22,7 +22,7 @@ change needs a `CONTRACT-CHANGE` message to all leads and the user's approval.
 
 A missing or unknown token gets 401. A valid token without the permission gets 403.
 
-## Additions to section 5, waiting for the user's approval
+## Additions to section 5, approved by the user on 2026-12-23
 
 All are optional. Clients that ignore them still work. They are marked `x-additive` in `openapi.yaml`.
 
@@ -33,6 +33,7 @@ All are optional. Clients that ignore them still work. They are marked `x-additi
 | `GET /v1/hazards?reported=false` | `list_unreported_hazards` |
 | `GET /v1/hazards?include=device_status` | `get_system_health` needs all devices without knowing their ids |
 | `GET /v1/hazards?limit=` and `truncated` | Keeps responses bounded |
+| `alert` in live `hazard` messages (added in 1.1) | The map stores a hazard's own severity. Critical because the car may not stop in time depends on one car's speed, so it is only for live alerts |
 
 There are also three supporting tables: `clear_passes`, `geocode_cache` and `geocode_throttle`.
 

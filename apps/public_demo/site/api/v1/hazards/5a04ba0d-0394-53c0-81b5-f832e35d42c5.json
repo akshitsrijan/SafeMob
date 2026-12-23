@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "5a04ba0d-0394-53c0-81b5-f832e35d42c5",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.225021,
+   28.62358
+  ]
+ },
+ "properties": {
+  "hazard_id": "5a04ba0d-0394-53c0-81b5-f832e35d42c5",
+  "hazard_class": "rock",
+  "kind": "static",
+  "status": "unconfirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: rock"
+  },
+  "confidence": {
+   "vision": 0.72,
+   "fused": 0.72
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 153.1,
+  "imu_confirmed": false,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T21:47:00.000Z",
+  "last_seen_at": "2026-12-20T21:47:00.000Z",
+  "updated_at": "2026-12-20T21:52:00.000Z",
+  "place_name": "Kasturba Gandhi Marg",
+  "has_report": true,
+  "severity_rank": 11
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "919e29e1-0f46-5cc2-8387-c40962912c09",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T21:47:00.000Z",
+   "hazard_class": "rock",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.72,
+    "fused": 0.72
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: rock"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.62358,
+    "lon": 77.225021,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 153.1,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "dafe3538-bebb-5d74-bf5f-21563fd3d907",
+  "hazard_id": "5a04ba0d-0394-53c0-81b5-f832e35d42c5",
+  "created_at": "2026-12-20T21:52:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "rock",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: rock"
+   },
+   "confidence": {
+    "vision": 0.72,
+    "fused": 0.72
+   },
+   "status": "unconfirmed",
+   "location": {
+    "lat": 28.62358,
+    "lon": 77.225021,
+    "accuracy_m": 4.0,
+    "place_name": "Kasturba Gandhi Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: rock on Kasturba Gandhi Marg, medium severity, unconfirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

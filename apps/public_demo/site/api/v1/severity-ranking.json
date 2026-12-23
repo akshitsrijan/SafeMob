@@ -1,0 +1,96 @@
+{
+ "notice": "Starting order for the demo. It has not been calibrated on real drives.",
+ "sorted_by": [
+  "open before resolved",
+  "severity level",
+  "hazard class",
+  "status",
+  "confidence"
+ ],
+ "classes": [
+  {
+   "rank": 1,
+   "hazard_class": "open_manhole",
+   "usual_level": "critical",
+   "kind": "static"
+  },
+  {
+   "rank": 2,
+   "hazard_class": "pedestrian",
+   "usual_level": "high",
+   "kind": "dynamic"
+  },
+  {
+   "rank": 3,
+   "hazard_class": "animal_large",
+   "usual_level": "high",
+   "kind": "dynamic"
+  },
+  {
+   "rank": 4,
+   "hazard_class": "fallen_tree",
+   "usual_level": "high",
+   "kind": "static"
+  },
+  {
+   "rank": 5,
+   "hazard_class": "animal_small",
+   "usual_level": "high",
+   "kind": "dynamic"
+  },
+  {
+   "rank": 6,
+   "hazard_class": "pothole",
+   "usual_level": "medium",
+   "kind": "static"
+  },
+  {
+   "rank": 7,
+   "hazard_class": "speed_bump",
+   "usual_level": "medium",
+   "kind": "static"
+  },
+  {
+   "rank": 8,
+   "hazard_class": "rock",
+   "usual_level": "medium",
+   "kind": "static"
+  },
+  {
+   "rank": 9,
+   "hazard_class": "work_zone",
+   "usual_level": "medium",
+   "kind": "static"
+  },
+  {
+   "rank": 10,
+   "hazard_class": "waterlogging",
+   "usual_level": "medium",
+   "kind": "static"
+  },
+  {
+   "rank": 11,
+   "hazard_class": "debris",
+   "usual_level": "low",
+   "kind": "static"
+  },
+  {
+   "rank": 12,
+   "hazard_class": "two_wheeler",
+   "usual_level": "low",
+   "kind": "dynamic"
+  },
+  {
+   "rank": 13,
+   "hazard_class": "vehicle",
+   "usual_level": "low",
+   "kind": "dynamic"
+  },
+  {
+   "rank": 14,
+   "hazard_class": "manhole_cover",
+   "usual_level": "low",
+   "kind": "static"
+  }
+ ]
+}
