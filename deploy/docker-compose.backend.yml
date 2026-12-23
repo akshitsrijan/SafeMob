@@ -1,0 +1,32 @@
+# Optional: also run the backend on this VPS. Use together with docker-compose.yml, see README.md.
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    image: safemob-backend:1.0.0
+    restart: unless-stopped
+    env_file: .env.backend
+    # The MCP server refuses to start on a public address, so waiting for it protects this port too.
+    depends_on:
+      mcp:
+        condition: service_healthy
+    ports:
+      - target: 8000
+        published: "${BACKEND_PUBLISHED_PORT:-8000}"
+        host_ip: ${TAILSCALE_BIND_ADDR:?set TAILSCALE_BIND_ADDR in deploy/.env}
+        protocol: tcp
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    cpus: 0.75
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"

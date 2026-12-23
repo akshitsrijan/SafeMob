@@ -1,0 +1,9 @@
+*
+!contracts
+!services/backend
+!services/maps
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/tests
