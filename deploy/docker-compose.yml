@@ -1,0 +1,35 @@
+# Safemob MCP server and automatic reporter. Read README.md in this folder first.
+name: safemob
+
+services:
+  mcp:
+    build:
+      context: ../services/mcp
+    image: safemob-mcp:1.0.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MCP_HOST: 0.0.0.0 # inside the container only; host_ip below decides who can connect
+      MCP_PORT: "8090"
+      # The server refuses to start unless this is a Tailscale or loopback address.
+      PUBLISHED_ADDRESS: ${TAILSCALE_BIND_ADDR:?set TAILSCALE_BIND_ADDR in deploy/.env}
+      MCP_ALLOWED_HOSTS: ${TAILSCALE_BIND_ADDR},${MCP_ALLOWED_HOSTS:-}
+    ports:
+      - target: 8090
+        published: "${MCP_PUBLISHED_PORT:-8090}"
+        host_ip: ${TAILSCALE_BIND_ADDR:?set TAILSCALE_BIND_ADDR in deploy/.env}
+        protocol: tcp
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
