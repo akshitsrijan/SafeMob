@@ -6,7 +6,7 @@ from typing import Any, Dict, Mapping, Optional, Sequence
 from .config import MEASURED, HazardGeoConfig
 from .evidence import Confidence, ImuResult
 from .pose import Location, Pose
-from .position import VehiclePosition
+from .position import VehiclePosition, valid_range
 from .rules import HazardClass, Severity
 
 
@@ -32,6 +32,12 @@ def build_observation(cfg, source, device_id, model_version, t_s, hazard, bbox_x
         raise ValueError("unknown source %r" % (source,))
     if source == "live" and cfg.calibration_status != MEASURED:
         raise ValueError("calibration is not measured, so observations cannot be labelled live")
+    mounts = {m.name: m for m in cfg.lidars}
+
+    def lidar(name):
+        rng = lidar_ranges_m.get(name)
+        return _r(valid_range(mounts[name], rng) if name in mounts else None, 3)
+
     return {
         "observation_id": observation_id or str(uuid.uuid4()),
         "device_id": device_id,
@@ -48,13 +54,13 @@ def build_observation(cfg, source, device_id, model_version, t_s, hazard, bbox_x
             "accuracy_m": _r(location.accuracy_m, 2), "method": location.method},
         "heading_deg": None if pose.heading.heading_deg is None
         else round(pose.heading.heading_deg, 1) % 360,
-        "speed_mps": _r(pose.speed_mps, 2),
+        "speed_mps": None if pose.speed_mps is None else round(abs(pose.speed_mps), 2),
         "evidence": {
-            "lidar_far_m": _r(lidar_ranges_m.get("far") or None, 3),    # 0 is a dropout
-            "lidar_near_m": _r(lidar_ranges_m.get("near") or None, 3),
+            "lidar_far_m": lidar("far"),   # None for a dropout
+            "lidar_near_m": lidar("near"),
             "imu_z_peak_g": _r(imu.z_peak_g, 3) if imu is not None else None,
             "imu_confirmed": imu.confirmed if imu is not None else None,
         },
-        "bbox_xyxy_px": [_r(float(c), 1) for c in bbox_xyxy_px],
+        "bbox_xyxy_px": [round(max(float(c), 0.0), 1) for c in bbox_xyxy_px],
         "model_version": model_version,
     }

@@ -70,6 +70,19 @@ class Contract(unittest.TestCase):
     def test_dead_reckoning(self):
         self.check(observation("rock", (600, 400, 680, 450), True, hazard_t=103.0))
 
+    def test_awkward_values(self):
+        obs = observation("rock", (-3.0, 400, 680, 450), True)
+        self.assertEqual(obs["bbox_xyxy_px"][0], 0.0)
+        self.assertIsNone(obs["evidence"]["lidar_far_m"])
+        self.assertEqual(obs["heading_deg"], 0.0)       # 359.99 must not become 360.0
+        self.check(obs)
+
+    def test_validator_catches_a_wrong_value(self):
+        obs = observation("rock", (600, 400, 680, 450), True)
+        obs["detected_at"] = "yesterday"
+        with self.assertRaises(AssertionError):
+            self.check(obs)
+
     def test_no_gps(self):
         self.check(observation("pothole", (600, 400, 680, 450), False))
 
