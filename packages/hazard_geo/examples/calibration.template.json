@@ -1,0 +1,82 @@
+{
+  "_label": "Fill in every null, then set calibration_status to \"measured\". load_config() lists whatever is still missing.",
+  "calibration_status": null,
+  "camera": {
+    "fx_px": null,
+    "fy_px": null,
+    "cx_px": null,
+    "cy_px": null,
+    "image_width_px": null,
+    "image_height_px": null,
+    "distortion": null,
+    "focal_sigma_px": null
+  },
+  "camera_mount": {
+    "height_m": null,
+    "pitch_down_deg": null,
+    "roll_deg": null,
+    "yaw_left_deg": null,
+    "height_sigma_m": null,
+    "pitch_sigma_deg": null,
+    "roll_sigma_deg": null,
+    "yaw_sigma_deg": null
+  },
+  "lidars": [
+    {
+      "name": "far",
+      "x_m": null,
+      "y_m": null,
+      "z_m": null,
+      "pitch_down_deg": null,
+      "yaw_left_deg": null,
+      "beam_fov_deg": null,
+      "min_range_m": null,
+      "max_range_m": null,
+      "height_sigma_m": null,
+      "pitch_sigma_deg": null,
+      "yaw_sigma_deg": null,
+      "range_sigma_abs_m": null,
+      "range_sigma_frac": null
+    },
+    {
+      "name": "near",
+      "x_m": null,
+      "y_m": null,
+      "z_m": null,
+      "pitch_down_deg": null,
+      "yaw_left_deg": null,
+      "beam_fov_deg": null,
+      "min_range_m": null,
+      "max_range_m": null,
+      "height_sigma_m": null,
+      "pitch_sigma_deg": null,
+      "yaw_sigma_deg": null,
+      "range_sigma_abs_m": null,
+      "range_sigma_frac": null
+    }
+  ],
+  "imu": {
+    "forward_axis": null,
+    "up_axis": null
+  },
+  "errors": {
+    "bbox_sigma_px": null,
+    "road_pitch_sigma_deg": null,
+    "time_sync_sigma_s": null,
+    "max_lidar_age_s": null,
+    "gps_uere_m": null,
+    "gps_sigma_without_hdop_m": null,
+    "gps_velocity_sigma_mps": null,
+    "antenna_x_m": null,
+    "antenna_y_m": null,
+    "min_course_speed_mps": null,
+    "gyro_bias_sigma_dps": null,
+    "gyro_scale_sigma_frac": null,
+    "max_gyro_gap_s": null,
+    "unmeasured_turn_sigma_dps": null,
+    "max_heading_sigma_deg": null,
+    "acceleration_sigma_mps2": null,
+    "gps_fresh_s": null,
+    "max_dead_reckoning_s": null
+  }
+}

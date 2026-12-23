@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hazard-geo"
+version = "0.1.0"
+description = "Safemob hazard location, fused confidence and severity"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["jsonschema", "rfc3339-validator"]
+
+[tool.setuptools]
+packages = ["hazard_geo"]
