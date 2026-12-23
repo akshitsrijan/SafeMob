@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazard.schema.json",
+  "title": "HazardObservation",
+  "description": "One detection by one vehicle. Missing readings are null, never 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id", "device_id", "source", "detected_at", "hazard_class", "kind", "confidence",
+    "severity", "position_vehicle_m", "location", "heading_deg", "speed_mps", "evidence",
+    "bbox_xyxy_px", "model_version"
+  ],
+  "properties": {
+    "observation_id": { "type": "string", "format": "uuid", "description": "Created on the device. Uploading it again never creates a duplicate." },
+    "device_id": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[A-Za-z0-9._:-]+$" },
+    "source": { "enum": ["live", "replay", "external", "mock"] },
+    "detected_at": { "type": "string", "format": "date-time", "description": "RFC 3339. Send UTC with milliseconds and Z." },
+    "hazard_class": { "type": "string", "minLength": 1, "maxLength": 100, "description": "A name taken from model.names at run time. Deliberately not an enum." },
+    "kind": { "enum": ["static", "dynamic"] },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vision", "fused"],
+      "properties": {
+        "vision": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "fused": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Null is allowed only when source is external." }
+      }
+    },
+    "severity": {
+      "type": ["object", "null"],
+      "description": "Null is allowed only when source is external.",
+      "additionalProperties": false,
+      "required": ["level", "reason"],
+      "properties": {
+        "level": { "enum": ["low", "medium", "high", "critical"] },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Says so when depth was not measured." }
+      }
+    },
+    "position_vehicle_m": {
+      "type": ["object", "null"],
+      "description": "Metres. x forward, y left, z up. Origin on the road directly below the camera.",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": ["number", "null"], "description": "Null when height or depth was not measured." }
+      }
+    },
+    "location": {
+      "type": ["object", "null"],
+      "description": "WGS 84 position of the hazard. Null when there is no fix; never 0,0 as a stand-in.",
+      "additionalProperties": false,
+      "required": ["lat", "lon", "accuracy_m", "method"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "accuracy_m": { "type": "number", "minimum": 0 },
+        "method": { "enum": ["gps", "dead_reckoning"] }
+      }
+    },
+    "heading_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 360, "description": "Direction of travel, clockwise from true north." },
+    "speed_mps": { "type": ["number", "null"], "minimum": 0 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lidar_far_m", "lidar_near_m", "imu_z_peak_g", "imu_confirmed"],
+      "properties": {
+        "lidar_far_m": { "type": ["number", "null"], "minimum": 0 },
+        "lidar_near_m": { "type": ["number", "null"], "minimum": 0 },
+        "imu_z_peak_g": { "type": ["number", "null"] },
+        "imu_confirmed": { "type": ["boolean", "null"], "description": "Null when the check could not be made, for example the car did not drive over it." }
+      }
+    },
+    "bbox_xyxy_px": {
+      "type": ["array", "null"],
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "model_version": { "type": ["string", "null"], "maxLength": 200, "description": "Null is allowed only when source is external." }
+  },
+  "if": { "properties": { "source": { "const": "external" } } },
+  "else": {
+    "properties": {
+      "confidence": { "properties": { "fused": { "type": "number" } } },
+      "severity": { "type": "object" },
+      "model_version": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,606 @@
+openapi: 3.1.0
+info:
+  title: Safemob API
+  version: 1.0.0
+  description: |
+    Contract for Safemob services. See README.md in this folder for the rules behind it.
+    `x-owner` names the agent that implements each endpoint.
+    `x-additive` marks optional additions that are not in section 5 of the session plan.
+servers:
+  - url: http://localhost:8000
+    description: Local development only
+security:
+  - bearerAuth: []
+paths:
+  /v1/observations:batch:
+    post:
+      operationId: uploadObservations
+      x-owner: C1
+      x-tokens: [DEVICE_TOKEN]
+      summary: Upload observations from a vehicle
+      description: |
+        Safe to repeat. Each item gets its own result, so one bad item never blocks the rest.
+        The device may delete `stored` and `duplicate` items from its cache. It must not retry
+        `rejected` items unchanged. On any non-2xx response nothing was stored: retry the batch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ObservationBatch' }
+            examples:
+              mock: { externalValue: examples/batch.mock.json }
+      responses:
+        '200':
+          description: Processed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BatchResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/hazards:
+    get:
+      operationId: listHazards
+      x-owner: C1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Merged static hazards as GeoJSON, most recently updated first
+      parameters:
+        - name: bbox
+          in: query
+          description: west,south,east,north in degrees. Omit for everywhere.
+          schema: { type: string }
+          example: '-0.01,-0.01,0.01,0.01'
+        - name: since
+          in: query
+          description: >
+            Only hazards whose record changed at or after this time (`updated_at`), so that late
+            uploads and status changes are not missed.
+          schema: { type: string, format: date-time }
+        - name: severity
+          in: query
+          description: One or more levels, separated by commas.
+          schema: { type: string }
+          example: high,critical
+        - name: status
+          in: query
+          description: One or more of unconfirmed, confirmed, resolved, separated by commas. Omit for all.
+          schema: { type: string }
+        - name: reported
+          in: query
+          x-additive: true
+          description: false returns only hazards that have no Hermes report. true returns only reported ones.
+          schema: { type: boolean }
+        - name: limit
+          in: query
+          x-additive: true
+          description: The response sets `truncated` when more hazards matched.
+          schema: { type: integer, minimum: 1, maximum: 5000, default: 1000 }
+        - name: include
+          in: query
+          x-additive: true
+          description: >
+            `device_status` adds the status of every known device to the response, so a supervisor can
+            judge system health without knowing the device ids in advance.
+          schema: { type: string, enum: [device_status] }
+      responses:
+        '200':
+          description: GeoJSON FeatureCollection
+          content:
+            application/geo+json:
+              schema: { $ref: '#/components/schemas/HazardCollection' }
+              examples:
+                mock: { externalValue: examples/hazards.mock.geojson }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/hazards/{id}:
+    get:
+      operationId: getHazard
+      x-owner: C1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: One hazard with its observations and latest report
+      parameters:
+        - $ref: '#/components/parameters/HazardId'
+      responses:
+        '200':
+          description: GeoJSON Feature with two extra members, `observations` and `report`
+          content:
+            application/geo+json:
+              schema: { $ref: '#/components/schemas/HazardDetail' }
+              examples:
+                mock: { externalValue: examples/hazard-detail.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/hazards/{id}/report:
+    post:
+      operationId: submitReport
+      x-owner: C1
+      x-tokens: [MCP_TOKEN]
+      summary: Store a Hermes report
+      description: >
+        Earlier reports are kept and the newest is served. Sending the same `report_id` again returns
+        the stored report with 200 and changes nothing.
+      parameters:
+        - $ref: '#/components/parameters/HazardId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReportInput' }
+            examples:
+              mock: { externalValue: examples/report.mock.json }
+      responses:
+        '200':
+          description: This report_id was already stored for this hazard
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/devices/{id}/status:
+    get:
+      operationId: getDeviceStatus
+      x-owner: C1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Last seen, cache backlog and sensor health
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+          example: car-01
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeviceStatus' }
+              examples:
+                mock: { externalValue: examples/device-status.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/maps/reverse:
+    get:
+      operationId: reverseGeocode
+      x-owner: C1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Road or place name for a point
+      description: >
+        Results are cached. Hazards already carry `place_name`, so clients should not call this for
+        each hazard.
+      parameters:
+        - { name: lat, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: lon, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
+      responses:
+        '200':
+          description: Result. The names are null when OpenStreetMap has nothing there.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReverseResult' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '503':
+          description: The geocoder is busy or unavailable. Retry after the Retry-After header.
+          headers:
+            Retry-After: { schema: { type: integer } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /v1/maps/config:
+    get:
+      operationId: getMapConfig
+      x-owner: C1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Map style URL and attribution text
+      responses:
+        '200':
+          description: Configuration
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MapConfig' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /v1/external/datasets:
+    get:
+      operationId: listExternalDatasets
+      x-owner: X1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Available external sources
+      responses:
+        '200':
+          description: Sources
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [datasets]
+                properties:
+                  datasets:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExternalDataset' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /v1/external/{source}:sync:
+    post:
+      operationId: syncExternalSource
+      x-owner: X1
+      x-tokens: [MCP_TOKEN]
+      summary: Import or refresh a source
+      description: Section 5 does not say which token may sync. MCP_TOKEN is provisional.
+      parameters:
+        - { name: source, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Finished
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncResult' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/external/hazards:
+    get:
+      operationId: listExternalHazards
+      x-owner: X1
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: External hazards in the shared observation format
+      parameters:
+        - { name: bbox, in: query, description: 'west,south,east,north in degrees', schema: { type: string } }
+      responses:
+        '200':
+          description: External records. They never confirm a vehicle hazard.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExternalHazard' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 401 for a missing or unknown token, 403 for a valid token without this permission.
+  parameters:
+    HazardId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: { description: A message, or a list of validation problems }
+    HazardObservation:
+      $ref: hazard.schema.json
+    SeverityLevel: { type: string, enum: [low, medium, high, critical] }
+    HazardStatus: { type: string, enum: [unconfirmed, confirmed, resolved] }
+    ObservationBatch:
+      type: object
+      additionalProperties: false
+      required: [observations]
+      properties:
+        observations:
+          type: array
+          maxItems: 200
+          description: May be empty when only device_status or passes are sent.
+          items: { $ref: '#/components/schemas/HazardObservation' }
+        device_status:
+          x-additive: true
+          $ref: '#/components/schemas/DeviceStatusInput'
+        passes:
+          x-additive: true
+          type: array
+          maxItems: 500
+          description: >
+            Points the vehicle drove over while the detector was running. The backend uses them to
+            find passes that detected nothing, which is what resolves a hazard. About one point
+            every 5 m is enough. Without them, hazards are never resolved.
+          items: { $ref: '#/components/schemas/Pass' }
+    Pass:
+      type: object
+      additionalProperties: false
+      required: [device_id, source, passed_at, lat, lon, accuracy_m, heading_deg]
+      properties:
+        device_id: { type: string, minLength: 1, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
+        source: { enum: [live, replay, mock] }
+        passed_at: { type: string, format: date-time }
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lon: { type: number, minimum: -180, maximum: 180 }
+        accuracy_m: { type: number, minimum: 0 }
+        heading_deg: { type: number, minimum: 0, maximum: 360 }
+    BatchResult:
+      type: object
+      required: [results]
+      properties:
+        results:
+          type: array
+          description: Same order as the request.
+          items:
+            type: object
+            required: [index, observation_id, outcome, hazard_id, reason]
+            properties:
+              index: { type: integer, minimum: 0 }
+              observation_id: { type: [string, 'null'] }
+              outcome: { enum: [stored, duplicate, rejected] }
+              hazard_id:
+                type: [string, 'null']
+                description: Null for rejected items, dynamic hazards and observations with no location.
+              reason: { type: [string, 'null'], description: Set when rejected. }
+    HazardProperties:
+      type: object
+      required: [hazard_id, hazard_class, kind, status, severity, confidence, accuracy_m, heading_deg, imu_confirmed,
+        observation_count, device_count, sources, first_seen_at, last_seen_at, updated_at, place_name, has_report]
+      properties:
+        hazard_id: { type: string, format: uuid }
+        hazard_class: { type: string }
+        kind: { const: static }
+        status: { $ref: '#/components/schemas/HazardStatus' }
+        severity:
+          type: object
+          description: The most severe level any observation gave, with that observation's reason.
+          required: [level, reason]
+          properties:
+            level: { $ref: '#/components/schemas/SeverityLevel' }
+            reason: { type: string }
+        confidence:
+          type: object
+          description: The highest value of each kind among the observations.
+          required: [vision, fused]
+          properties:
+            vision: { type: [number, 'null'], minimum: 0, maximum: 1 }
+            fused: { type: number, minimum: 0, maximum: 1 }
+        accuracy_m: { type: number, minimum: 0, description: Best accuracy among the observations }
+        heading_deg: { type: [number, 'null'], minimum: 0, maximum: 360 }
+        imu_confirmed: { type: boolean }
+        observation_count: { type: integer, minimum: 1 }
+        device_count: { type: integer, minimum: 1, description: Different device_ids }
+        sources:
+          type: array
+          description: Clients must label a hazard as mock when this contains mock.
+          items: { enum: [live, replay, mock] }
+        first_seen_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        place_name: { type: [string, 'null'], description: Null until looked up, or when nothing was found }
+        has_report: { type: boolean }
+    HazardFeature:
+      type: object
+      required: [type, id, geometry, properties]
+      properties:
+        type: { const: Feature }
+        id: { type: string, format: uuid }
+        geometry:
+          type: object
+          required: [type, coordinates]
+          properties:
+            type: { const: Point }
+            coordinates:
+              type: array
+              description: lon, lat
+              items: { type: number }
+              minItems: 2
+              maxItems: 2
+        properties: { $ref: '#/components/schemas/HazardProperties' }
+    HazardCollection:
+      type: object
+      required: [type, features, truncated]
+      properties:
+        type: { const: FeatureCollection }
+        features:
+          type: array
+          items: { $ref: '#/components/schemas/HazardFeature' }
+        truncated: { type: boolean, x-additive: true }
+        device_status:
+          x-additive: true
+          type: array
+          description: Present only with include=device_status.
+          items: { $ref: '#/components/schemas/DeviceStatus' }
+    HazardDetail:
+      allOf:
+        - $ref: '#/components/schemas/HazardFeature'
+        - type: object
+          required: [observations, report]
+          properties:
+            observations:
+              type: array
+              description: Newest first
+              items: { $ref: '#/components/schemas/HazardObservation' }
+            report:
+              oneOf:
+                - $ref: '#/components/schemas/Report'
+                - type: 'null'
+    ReportInput:
+      type: object
+      additionalProperties: false
+      required: [facts, summary, summary_source, suggested_action]
+      properties:
+        report_id: { type: string, format: uuid, description: Optional. Send one so that retries are safe. }
+        facts:
+          type: object
+          description: Built by a code template from the hazard record. Never written by the LLM.
+          required: [hazard_class, severity, confidence, location, evidence, status]
+          additionalProperties: true
+        summary: { type: string, minLength: 1, maxLength: 4000 }
+        summary_source: { enum: [llm, template] }
+        llm_model: { type: [string, 'null'], maxLength: 200 }
+        suggested_action: { type: string, minLength: 1, maxLength: 2000 }
+        flags:
+          type: array
+          maxItems: 50
+          description: Problems noticed, such as repeated disagreement between camera and sensors.
+          items: { type: string, maxLength: 500 }
+    Report:
+      type: object
+      required: [report_id, hazard_id, created_at, facts, summary, summary_source, llm_model, suggested_action, flags]
+      properties:
+        report_id: { type: string, format: uuid }
+        hazard_id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        facts: { type: object }
+        summary: { type: string }
+        summary_source: { enum: [llm, template] }
+        llm_model: { type: [string, 'null'] }
+        suggested_action: { type: string }
+        flags: { type: array, items: { type: string } }
+    SensorHealth:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { enum: [ok, degraded, dead, unknown] }
+        last_reading_at: { type: [string, 'null'], format: date-time }
+        detail: { type: [string, 'null'], maxLength: 500 }
+    Sensors:
+      type: object
+      description: Keyed by sensor name, for example lidar_far, lidar_near, imu, gps, camera.
+      maxProperties: 50
+      additionalProperties: { $ref: '#/components/schemas/SensorHealth' }
+    DeviceStatusInput:
+      type: object
+      additionalProperties: false
+      required: [device_id, reported_at, cache_backlog, sensors]
+      properties:
+        device_id: { type: string, minLength: 1, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
+        reported_at: { type: string, format: date-time }
+        cache_backlog: { type: [integer, 'null'], minimum: 0, maximum: 2147483647, description: Observations waiting to upload }
+        sensors: { $ref: '#/components/schemas/Sensors' }
+    DeviceStatus:
+      type: object
+      required: [device_id, last_seen_at, online, reported_at, cache_backlog, sensors]
+      properties:
+        device_id: { type: string }
+        last_seen_at: { type: string, format: date-time, description: When the backend last received anything from it }
+        online: { type: boolean, description: Seen within the configured time (default 120 s) }
+        reported_at: { type: [string, 'null'], format: date-time, description: Device time of the health report below }
+        cache_backlog: { type: [integer, 'null'], minimum: 0 }
+        sensors:
+          oneOf:
+            - $ref: '#/components/schemas/Sensors'
+            - type: 'null'
+          description: Null when the device never reported health. That means unknown, not healthy.
+    ReverseResult:
+      type: object
+      required: [lat, lon, road, place_name, display_name, attribution, cached]
+      properties:
+        lat: { type: number }
+        lon: { type: number }
+        road: { type: [string, 'null'] }
+        place_name: { type: [string, 'null'], description: Short label for a UI }
+        display_name: { type: [string, 'null'], description: Full OpenStreetMap address }
+        attribution: { type: string, description: Must be shown with the result }
+        cached: { type: boolean }
+    MapConfig:
+      type: object
+      required: [style_url, attribution]
+      properties:
+        style_url: { type: string, format: uri, description: MapLibre style }
+        attribution: { type: string, description: Must stay visible on the map }
+    ExternalDataset:
+      type: object
+      required: [source, title, licence, has_coordinates, record_count, last_synced_at, unmapped_classes]
+      properties:
+        source: { type: string }
+        title: { type: string }
+        licence: { type: string }
+        has_coordinates: { type: boolean, description: False means training metadata only }
+        record_count: { type: integer, minimum: 0 }
+        last_synced_at: { type: [string, 'null'], format: date-time }
+        unmapped_classes: { type: array, items: { type: string } }
+    SyncResult:
+      type: object
+      required: [source, created, updated, unchanged, skipped_no_coordinates, unmapped]
+      properties:
+        source: { type: string }
+        created: { type: integer, minimum: 0 }
+        updated: { type: integer, minimum: 0 }
+        unchanged: { type: integer, minimum: 0 }
+        skipped_no_coordinates: { type: integer, minimum: 0 }
+        unmapped:
+          type: array
+          description: External classes with no match in model.names
+          items:
+            type: object
+            required: [external_class, count]
+            properties:
+              external_class: { type: string }
+              count: { type: integer, minimum: 1 }
+    ExternalHazard:
+      type: object
+      required: [source_name, licence, original_id, imported_at, observation]
+      properties:
+        source_name: { type: string }
+        licence: { type: string }
+        original_id: { type: string }
+        imported_at: { type: string, format: date-time }
+        observation: { $ref: '#/components/schemas/HazardObservation' }
+    StreamMessage:
+      description: >
+        One JSON text frame on `WSS /v1/stream` on the Jetson (owner J1). OpenAPI cannot describe
+        WebSockets, so only the message is defined here.
+      oneOf:
+        - type: object
+          required: [type, sent_at, data]
+          properties:
+            type: { const: hazard }
+            sent_at: { type: string, format: date-time }
+            data: { $ref: '#/components/schemas/HazardObservation' }
+        - type: object
+          required: [type, sent_at, data]
+          properties:
+            type: { const: health }
+            sent_at: { type: string, format: date-time }
+            data: { $ref: '#/components/schemas/DeviceStatusInput' }
+        - type: object
+          required: [type, sent_at, data]
+          properties:
+            type: { const: telemetry }
+            sent_at: { type: string, format: date-time }
+            data: { $ref: '#/components/schemas/Telemetry' }
+    Telemetry:
+      type: object
+      required: [device_id, source, measured_at, location, heading_deg, speed_mps, lidar_far_m, lidar_near_m, imu_z_g]
+      properties:
+        device_id: { type: string }
+        source: { enum: [live, replay, mock] }
+        measured_at: { type: string, format: date-time }
+        location:
+          type: [object, 'null']
+          required: [lat, lon, accuracy_m, method]
+          properties:
+            lat: { type: number }
+            lon: { type: number }
+            accuracy_m: { type: number }
+            method: { enum: [gps, dead_reckoning] }
+        heading_deg: { type: [number, 'null'] }
+        speed_mps: { type: [number, 'null'] }
+        lidar_far_m: { type: [number, 'null'] }
+        lidar_near_m: { type: [number, 'null'] }
+        imu_z_g: { type: [number, 'null'] }

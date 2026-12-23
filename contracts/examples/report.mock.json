@@ -1,0 +1,32 @@
+{
+  "report_id": "44444444-4444-4444-8444-444444444444",
+  "facts": {
+    "mock": true,
+    "hazard_class": "pothole",
+    "severity": {
+      "level": "high",
+      "reason": "mock: depth 55 mm"
+    },
+    "confidence": {
+      "vision": 0.81,
+      "fused": 0.9
+    },
+    "location": {
+      "lat": 0.001008,
+      "lon": 0.001004,
+      "accuracy_m": 4.0,
+      "place_name": null
+    },
+    "evidence": {
+      "imu_confirmed": true,
+      "observation_count": 2,
+      "device_count": 2
+    },
+    "status": "confirmed"
+  },
+  "summary": "Mock report: a high-severity pothole seen by two mock vehicles.",
+  "summary_source": "template",
+  "llm_model": null,
+  "suggested_action": "Mock: inspect and repair.",
+  "flags": []
+}

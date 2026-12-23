@@ -1,0 +1,104 @@
+[
+  {
+    "type": "hazard",
+    "sent_at": "2026-12-23T08:10:00.050Z",
+    "data": {
+      "observation_id": "11111111-1111-4111-8111-111111111111",
+      "device_id": "mock-car-01",
+      "source": "mock",
+      "detected_at": "2026-12-23T08:10:00.000Z",
+      "hazard_class": "pothole",
+      "kind": "static",
+      "confidence": {
+        "vision": 0.81,
+        "fused": 0.9
+      },
+      "severity": {
+        "level": "high",
+        "reason": "mock: depth 55 mm"
+      },
+      "position_vehicle_m": {
+        "x": 10.4,
+        "y": -0.6,
+        "z": -0.05
+      },
+      "location": {
+        "lat": 0.001,
+        "lon": 0.001,
+        "accuracy_m": 4.0,
+        "method": "gps"
+      },
+      "heading_deg": 92.0,
+      "speed_mps": 8.3,
+      "evidence": {
+        "lidar_far_m": null,
+        "lidar_near_m": 10.9,
+        "imu_z_peak_g": -0.7,
+        "imu_confirmed": true
+      },
+      "bbox_xyxy_px": [
+        412,
+        300,
+        520,
+        361
+      ],
+      "model_version": "mock"
+    }
+  },
+  {
+    "type": "health",
+    "sent_at": "2026-12-23T08:10:00.050Z",
+    "data": {
+      "device_id": "mock-car-01",
+      "reported_at": "2026-12-23T08:10:05.000Z",
+      "cache_backlog": 2,
+      "sensors": {
+        "camera": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_near": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_far": {
+          "status": "dead",
+          "last_reading_at": null,
+          "detail": "mock: no data"
+        },
+        "imu": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "gps": {
+          "status": "degraded",
+          "last_reading_at": "2026-12-23T08:10:04.000Z",
+          "detail": "mock: poor fix"
+        }
+      }
+    }
+  },
+  {
+    "type": "telemetry",
+    "sent_at": "2026-12-23T08:10:00.050Z",
+    "data": {
+      "device_id": "mock-car-01",
+      "source": "mock",
+      "measured_at": "2026-12-23T08:10:00.000Z",
+      "location": {
+        "lat": 0.001,
+        "lon": 0.001,
+        "accuracy_m": 4.0,
+        "method": "gps"
+      },
+      "heading_deg": 92.0,
+      "speed_mps": 8.3,
+      "lidar_far_m": null,
+      "lidar_near_m": 10.9,
+      "imu_z_g": 1.0
+    }
+  }
+]
