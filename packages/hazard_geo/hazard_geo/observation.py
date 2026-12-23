@@ -26,6 +26,9 @@ def build_observation(cfg, source, device_id, model_version, t_s, hazard, bbox_x
     # type: (HazardGeoConfig, str, str, str, float, HazardClass, Sequence[float], Confidence, Severity, VehiclePosition, Location, Pose, Mapping[str, Optional[float]], Optional[ImuResult], Optional[str]) -> Dict[str, Any]
     """Contract dictionary. Anything not measured is None.
 
+    Severity is the hazard's own level. Send severity.level and severity.reason as
+    `alert` in the live stream message: it depends on this car's speed.
+
     Refuses to label an observation "live" while the calibration is only an example.
     """
     if source not in ("live", "replay", "external", "mock"):
@@ -46,7 +49,8 @@ def build_observation(cfg, source, device_id, model_version, t_s, hazard, bbox_x
         "hazard_class": hazard.name,
         "kind": hazard.kind,
         "confidence": {"vision": _r(confidence.vision, 4), "fused": _r(confidence.fused, 4)},
-        "severity": {"level": severity.level, "reason": severity.reason},
+        "severity": {"level": severity.level_without_stopping,
+                     "reason": severity.reason_without_stopping},
         "position_vehicle_m": None if not position.ok else {
             "x": _r(position.x_m, 3), "y": _r(position.y_m, 3), "z": _r(position.z_m, 3)},
         "location": None if not location.ok else {

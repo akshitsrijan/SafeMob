@@ -25,5 +25,6 @@ from .observation import build_observation
 from .pose import (GpsFix, Heading, Location, Pose, PoseTracker, course_from_fixes, imu_to_vehicle,
                    locate_on_map, vertical_g)
 from .position import LidarReading, VehiclePosition, locate_in_vehicle
-from .rules import (CLASSES, STARTING_RULES_NOT_CALIBRATED, HazardClass, Severity, SeverityRules,
-                    assess_severity, classes_without_rules, hazard_class)
+from .rules import (CLASSES, SEVERITY_ORDER, STARTING_RULES_NOT_CALIBRATED, HazardClass, Severity,
+                    SeverityRules, assess_severity, classes_without_rules, hazard_class,
+                    severity_rank_key)

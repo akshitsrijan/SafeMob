@@ -20,6 +20,7 @@ from hazard_geo import (CLASSES, STARTING_RULES_NOT_CALIBRATED as RULES,  # noqa
                         load_config, locate_in_vehicle, locate_on_map, vertical_g)
 from hazard_geo.pose import east_north_m, offset_latlon  # noqa: E402
 from hazard_geo.position import lidar_point, project  # noqa: E402
+from hazard_geo.rules import LEVELS, SEVERITY_ORDER, severity_rank_key  # noqa: E402
 
 MOCK = os.path.join(ROOT, "examples", "calibration.mock.json")
 CFG = load_config(MOCK)
@@ -464,6 +465,22 @@ class SeverityTest(unittest.TestCase):
         self.assertEqual(self.level("rock", x=26.0, v=10.0).level, "medium")
         self.assertEqual(self.level("rock", x=24.0, y=4.0, v=10.0).level, "medium")
         self.assertEqual(self.level("vehicle", x=10.0, v=-1.0).level, "low")
+
+    def test_map_reason_leaves_out_the_stopping_distance(self):
+        s = self.level("rock", x=24.0, v=10.0)
+        self.assertIn("needed to stop", s.reason)
+        self.assertNotIn("stop", s.reason_without_stopping)
+
+    def test_ranking(self):
+        self.assertEqual(sorted(SEVERITY_ORDER), sorted(CLASSES))
+        levels = [LEVELS.index(CLASSES[n].level) for n in SEVERITY_ORDER]
+        self.assertEqual(levels, sorted(levels, reverse=True))
+        expected = [("critical", "open_manhole", "unconfirmed", 0.5), ("high", "pothole", "confirmed", 0.9),
+                    ("high", "pothole", "confirmed", 0.6), ("high", "pothole", "unconfirmed", 0.99),
+                    ("medium", "rock", "confirmed", 0.9), ("low", "debris", "confirmed", None),
+                    ("critical", "open_manhole", "resolved", 0.9)]
+        self.assertEqual(sorted(reversed(expected), key=lambda h: severity_rank_key(*h)), expected)
+        self.assertEqual(severity_rank_key("low", "ufo", "confirmed", 0.5)[2], len(SEVERITY_ORDER))
 
     def test_unknown_speed_or_position_is_said(self):
         self.assertIn("speed not known", self.level("rock", v=None).reason)

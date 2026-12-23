@@ -43,6 +43,25 @@ CLASSES = dict([
 ])  # type: Dict[str, HazardClass]
 
 
+#: Hazard classes from most to least dangerous. A starting order for the demo, not
+#: calibrated. The measured level of one hazard always comes before this order.
+SEVERITY_ORDER = (
+    "open_manhole",
+    "pedestrian", "animal_large", "fallen_tree", "animal_small",
+    "pothole", "speed_bump", "rock", "work_zone", "waterlogging",
+    "debris", "two_wheeler", "vehicle", "manhole_cover",
+)
+STATUS_ORDER = ("confirmed", "unconfirmed", "resolved")
+
+
+def severity_rank_key(level, hazard_name, status, fused):
+    # type: (str, str, str, Optional[float]) -> Tuple[int, int, int, int, float]
+    """Sort key, most urgent first: open before resolved, then level, class, status, confidence."""
+    order = SEVERITY_ORDER.index(hazard_name) if hazard_name in SEVERITY_ORDER else len(SEVERITY_ORDER)
+    return (int(status == "resolved"), -LEVELS.index(level), order, STATUS_ORDER.index(status),
+            -(fused or 0.0))
+
+
 def classes_without_rules(model_names):
     # type: (Iterable[str]) -> List[str]
     return [n for n in model_names if n not in CLASSES]
@@ -83,9 +102,10 @@ STARTING_RULES_NOT_CALIBRATED = SeverityRules(
 
 @dataclass(frozen=True)
 class Severity:
-    level: str
+    level: str                      # for the live alert: critical if the car may not stop in time
     reason: str
-    level_without_stopping: str     # from the hazard alone, ignoring the car's speed
+    level_without_stopping: str     # stored on the map: the hazard alone, ignoring the car's speed
+    reason_without_stopping: str
 
 
 def stopping_distance_m(closing_mps, rules):
@@ -135,7 +155,7 @@ def assess_severity(hazard, depth_mm, depth_sigma_mm, depth_is_minimum, marked, 
     else:
         why.append(hazard.name + ("" if hazard.in_plan else ", level is an assumption"))
 
-    alone = level
+    alone, why_alone = level, "; ".join(why)
     if x_m is None or closing_mps is None:
         why.append("stopping distance not checked, %s not known" % (
             "position" if x_m is None else "speed"))
@@ -145,4 +165,4 @@ def assess_severity(hazard, depth_mm, depth_sigma_mm, depth_is_minimum, marked, 
         if need > have:
             level = CRITICAL
             why.append("in path at %.1f m, about %.1f m needed to stop" % (x_m, need))
-    return Severity(level, "; ".join(why), alone)
+    return Severity(level, "; ".join(why), alone, why_alone)
