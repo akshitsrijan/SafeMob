@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "00470351-0964-5cf5-9b62-1ef787716983",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.2192,
+   28.625607
+  ]
+ },
+ "properties": {
+  "hazard_id": "00470351-0964-5cf5-9b62-1ef787716983",
+  "hazard_class": "manhole_cover",
+  "kind": "static",
+  "status": "unconfirmed",
+  "severity": {
+   "level": "low",
+   "reason": "mock: manhole_cover, level is an assumption"
+  },
+  "confidence": {
+   "vision": 0.71,
+   "fused": 0.71
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 3.3,
+  "imu_confirmed": false,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T07:14:00.000Z",
+  "last_seen_at": "2026-12-20T07:14:00.000Z",
+  "updated_at": "2026-12-20T07:19:00.000Z",
+  "place_name": "Janpath",
+  "has_report": true,
+  "severity_rank": 16
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "2216ad50-8632-5537-9b2c-68ab7058a273",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T07:14:00.000Z",
+   "hazard_class": "manhole_cover",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.71,
+    "fused": 0.71
+   },
+   "severity": {
+    "level": "low",
+    "reason": "mock: manhole_cover, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625607,
+    "lon": 77.2192,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 3.3,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "567872e8-3135-543f-bd16-89e233e7a574",
+  "hazard_id": "00470351-0964-5cf5-9b62-1ef787716983",
+  "created_at": "2026-12-20T07:19:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "manhole_cover",
+   "severity": {
+    "level": "low",
+    "reason": "mock: manhole_cover, level is an assumption"
+   },
+   "confidence": {
+    "vision": 0.71,
+    "fused": 0.71
+   },
+   "status": "unconfirmed",
+   "location": {
+    "lat": 28.625607,
+    "lon": 77.2192,
+    "accuracy_m": 4.0,
+    "place_name": "Janpath"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: manhole cover on Janpath, low severity, unconfirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Check on the next routine visit."
+ }
+}

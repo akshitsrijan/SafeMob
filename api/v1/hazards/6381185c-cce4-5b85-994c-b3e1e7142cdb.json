@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "6381185c-cce4-5b85-994c-b3e1e7142cdb",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.223067,
+   28.613236
+  ]
+ },
+ "properties": {
+  "hazard_id": "6381185c-cce4-5b85-994c-b3e1e7142cdb",
+  "hazard_class": "rock",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: rock"
+  },
+  "confidence": {
+   "vision": 0.81,
+   "fused": 0.83
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 93.1,
+  "imu_confirmed": false,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-21T05:52:00.000Z",
+  "last_seen_at": "2026-12-21T09:52:00.000Z",
+  "updated_at": "2026-12-21T09:57:00.000Z",
+  "place_name": "Kartavya Path",
+  "has_report": true,
+  "severity_rank": 10
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "c3763a6d-1cb2-5a7e-b68f-45a2092d33b3",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-21T09:52:00.000Z",
+   "hazard_class": "rock",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.81,
+    "fused": 0.83
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: rock"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.613236,
+    "lon": 77.223067,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 93.1,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "7fe1c1d1-2b1b-5cc2-b771-b6050914e7f6",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-21T05:52:00.000Z",
+   "hazard_class": "rock",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.81,
+    "fused": 0.83
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: rock"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.613236,
+    "lon": 77.223067,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 93.1,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "8a85c58f-9c93-5860-b34b-652ab6189246",
+  "hazard_id": "6381185c-cce4-5b85-994c-b3e1e7142cdb",
+  "created_at": "2026-12-21T09:57:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "rock",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: rock"
+   },
+   "confidence": {
+    "vision": 0.81,
+    "fused": 0.83
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.613236,
+    "lon": 77.223067,
+    "accuracy_m": 4.0,
+    "place_name": "Kartavya Path"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: rock on Kartavya Path, medium severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

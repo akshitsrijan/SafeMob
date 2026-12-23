@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.231781,
+   28.622595
+  ]
+ },
+ "properties": {
+  "hazard_id": "8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4",
+  "hazard_class": "open_manhole",
+  "kind": "static",
+  "status": "unconfirmed",
+  "severity": {
+   "level": "critical",
+   "reason": "mock: open drain or missing cover"
+  },
+  "confidence": {
+   "vision": 0.67,
+   "fused": 0.67
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 183.2,
+  "imu_confirmed": false,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-21T02:38:00.000Z",
+  "last_seen_at": "2026-12-21T02:38:00.000Z",
+  "updated_at": "2026-12-21T02:43:00.000Z",
+  "place_name": "Copernicus Marg",
+  "has_report": true,
+  "severity_rank": 2
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "6a220e12-fa03-5813-8afb-09a5416e7a10",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-21T02:38:00.000Z",
+   "hazard_class": "open_manhole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.67,
+    "fused": 0.67
+   },
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.622595,
+    "lon": 77.231781,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 183.2,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "b67ce58d-3b61-50ac-ab0d-23612e443d04",
+  "hazard_id": "8a00c6e3-08b3-59af-bcab-9f3a6e32f6e4",
+  "created_at": "2026-12-21T02:43:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "open_manhole",
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "confidence": {
+    "vision": 0.67,
+    "fused": 0.67
+   },
+   "status": "unconfirmed",
+   "location": {
+    "lat": 28.622595,
+    "lon": 77.231781,
+    "accuracy_m": 4.0,
+    "place_name": "Copernicus Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: open manhole on Copernicus Marg, critical severity, unconfirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Warn drivers now and block off the spot."
+ }
+}

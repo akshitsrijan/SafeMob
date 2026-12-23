@@ -1,0 +1,202 @@
+{
+ "type": "Feature",
+ "id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.214895,
+   28.626249
+  ]
+ },
+ "properties": {
+  "hazard_id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+  "hazard_class": "open_manhole",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "critical",
+   "reason": "mock: open drain or missing cover"
+  },
+  "confidence": {
+   "vision": 0.91,
+   "fused": 0.95
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 208.9,
+  "imu_confirmed": false,
+  "observation_count": 3,
+  "device_count": 3,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T12:05:00.000Z",
+  "last_seen_at": "2026-12-20T20:05:00.000Z",
+  "updated_at": "2026-12-20T20:10:00.000Z",
+  "place_name": "Sansad Marg",
+  "has_report": true,
+  "severity_rank": 1
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "afe83ddc-7cc3-5ac9-806d-9efcb3f296a7",
+   "device_id": "mock-car-03",
+   "source": "mock",
+   "detected_at": "2026-12-20T20:05:00.000Z",
+   "hazard_class": "open_manhole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.91,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.626249,
+    "lon": 77.214895,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 208.9,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "5394c4c6-9920-5a97-aec3-bae70bb92ee0",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-20T16:05:00.000Z",
+   "hazard_class": "open_manhole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.91,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.626249,
+    "lon": 77.214895,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 208.9,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "bce9ff46-e7fe-58fc-882a-874e3ed3f426",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T12:05:00.000Z",
+   "hazard_class": "open_manhole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.91,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.626249,
+    "lon": 77.214895,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 208.9,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "ad03feef-c791-5568-8fce-1316a2d2e1a7",
+  "hazard_id": "da7f69a3-266d-56d5-ab02-24e225ff8750",
+  "created_at": "2026-12-20T20:10:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "open_manhole",
+   "severity": {
+    "level": "critical",
+    "reason": "mock: open drain or missing cover"
+   },
+   "confidence": {
+    "vision": 0.91,
+    "fused": 0.95
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.626249,
+    "lon": 77.214895,
+    "accuracy_m": 4.0,
+    "place_name": "Sansad Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 3,
+    "device_count": 3
+   }
+  },
+  "summary": "Mock report: open manhole on Sansad Marg, critical severity, confirmed, seen by 3 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Warn drivers now and block off the spot."
+ }
+}

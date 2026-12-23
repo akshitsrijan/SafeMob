@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "16550979-449c-5431-8053-a990e4429f76",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.223408,
+   28.617317
+  ]
+ },
+ "properties": {
+  "hazard_id": "16550979-449c-5431-8053-a990e4429f76",
+  "hazard_class": "pothole",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "high",
+   "reason": "mock: depth 55 mm"
+  },
+  "confidence": {
+   "vision": 0.85,
+   "fused": 0.95
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 123.6,
+  "imu_confirmed": true,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-21T01:01:00.000Z",
+  "last_seen_at": "2026-12-21T01:01:00.000Z",
+  "updated_at": "2026-12-21T01:06:00.000Z",
+  "place_name": "Ashoka Road",
+  "has_report": true,
+  "severity_rank": 5
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "7591698f-b835-54c6-aeb6-dbf2cf6f6c89",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-21T01:01:00.000Z",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.85,
+    "fused": 0.95
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: depth 55 mm"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.617317,
+    "lon": 77.223408,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 123.6,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "75deb3e2-bc5c-524c-a6e9-7885387044a9",
+  "hazard_id": "16550979-449c-5431-8053-a990e4429f76",
+  "created_at": "2026-12-21T01:06:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "pothole",
+   "severity": {
+    "level": "high",
+    "reason": "mock: depth 55 mm"
+   },
+   "confidence": {
+    "vision": 0.85,
+    "fused": 0.95
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.617317,
+    "lon": 77.223408,
+    "accuracy_m": 4.0,
+    "place_name": "Ashoka Road"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: pothole on Ashoka Road, high severity, confirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Inspect within a day."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.224127,
+   28.625171
+  ]
+ },
+ "properties": {
+  "hazard_id": "bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7",
+  "hazard_class": "work_zone",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "medium",
+   "reason": "mock: work_zone, level is an assumption"
+  },
+  "confidence": {
+   "vision": 0.87,
+   "fused": 0.89
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 153.2,
+  "imu_confirmed": false,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T20:10:00.000Z",
+  "last_seen_at": "2026-12-21T00:10:00.000Z",
+  "updated_at": "2026-12-21T00:15:00.000Z",
+  "place_name": "Kasturba Gandhi Marg",
+  "has_report": true,
+  "severity_rank": 12
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "57a42c96-2664-5acf-8720-6c9597f9a271",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-21T00:10:00.000Z",
+   "hazard_class": "work_zone",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.87,
+    "fused": 0.89
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: work_zone, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625171,
+    "lon": 77.224127,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 153.2,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "62660a1f-2cd2-5f82-8ecd-ccaf549a17a4",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T20:10:00.000Z",
+   "hazard_class": "work_zone",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.87,
+    "fused": 0.89
+   },
+   "severity": {
+    "level": "medium",
+    "reason": "mock: work_zone, level is an assumption"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.625171,
+    "lon": 77.224127,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 153.2,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": null
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "ea54e9fe-c18c-535e-a77e-feb513a9e6cd",
+  "hazard_id": "bc8ebd81-98b7-5c99-9b24-ecbb7fc043c7",
+  "created_at": "2026-12-21T00:15:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "work_zone",
+   "severity": {
+    "level": "medium",
+    "reason": "mock: work_zone, level is an assumption"
+   },
+   "confidence": {
+    "vision": 0.87,
+    "fused": 0.89
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.625171,
+    "lon": 77.224127,
+    "accuracy_m": 4.0,
+    "place_name": "Kasturba Gandhi Marg"
+   },
+   "evidence": {
+    "imu_confirmed": false,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: work zone on Kasturba Gandhi Marg, medium severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Add to the repair schedule."
+ }
+}

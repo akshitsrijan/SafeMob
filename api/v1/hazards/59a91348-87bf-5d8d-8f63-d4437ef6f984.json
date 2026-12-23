@@ -1,0 +1,160 @@
+{
+ "type": "Feature",
+ "id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.218958,
+   28.621897
+  ]
+ },
+ "properties": {
+  "hazard_id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+  "hazard_class": "pothole",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "high",
+   "reason": "mock: depth 62 mm"
+  },
+  "confidence": {
+   "vision": 0.88,
+   "fused": 1.0
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 3.3,
+  "imu_confirmed": true,
+  "observation_count": 2,
+  "device_count": 2,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T04:00:00.000Z",
+  "last_seen_at": "2026-12-20T08:00:00.000Z",
+  "updated_at": "2026-12-20T08:05:00.000Z",
+  "place_name": "Janpath",
+  "has_report": true,
+  "severity_rank": 4
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "7a1e4add-6b2b-5c6b-8861-25f18180cddd",
+   "device_id": "mock-car-02",
+   "source": "mock",
+   "detected_at": "2026-12-20T08:00:00.000Z",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.88,
+    "fused": 1.0
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: depth 62 mm"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.621897,
+    "lon": 77.218958,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 3.3,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  },
+  {
+   "observation_id": "65f279a0-04b6-55b4-83ac-4fe3da374b08",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T04:00:00.000Z",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.88,
+    "fused": 1.0
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: depth 62 mm"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.621897,
+    "lon": 77.218958,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 3.3,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "bcff8586-b571-5c3b-b588-97326dbd8be3",
+  "hazard_id": "59a91348-87bf-5d8d-8f63-d4437ef6f984",
+  "created_at": "2026-12-20T08:05:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "pothole",
+   "severity": {
+    "level": "high",
+    "reason": "mock: depth 62 mm"
+   },
+   "confidence": {
+    "vision": 0.88,
+    "fused": 1.0
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.621897,
+    "lon": 77.218958,
+    "accuracy_m": 4.0,
+    "place_name": "Janpath"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 2,
+    "device_count": 2
+   }
+  },
+  "summary": "Mock report: pothole on Janpath, high severity, confirmed, seen by 2 mock cars.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Inspect within a day."
+ }
+}

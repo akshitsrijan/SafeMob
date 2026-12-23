@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.219092,
+   28.623958
+  ]
+ },
+ "properties": {
+  "hazard_id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+  "hazard_class": "speed_bump",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "high",
+   "reason": "mock: speed breaker, unmarked"
+  },
+  "confidence": {
+   "vision": 0.79,
+   "fused": 0.89
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 3.3,
+  "imu_confirmed": true,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T05:37:00.000Z",
+  "last_seen_at": "2026-12-20T05:37:00.000Z",
+  "updated_at": "2026-12-20T05:42:00.000Z",
+  "place_name": "Janpath",
+  "has_report": true,
+  "severity_rank": 6
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "1bb07253-1a32-5d48-8c0c-892a0f94458e",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T05:37:00.000Z",
+   "hazard_class": "speed_bump",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.79,
+    "fused": 0.89
+   },
+   "severity": {
+    "level": "high",
+    "reason": "mock: speed breaker, unmarked"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.623958,
+    "lon": 77.219092,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 3.3,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "795c2629-8586-5513-9495-e7a76f34ca2d",
+  "hazard_id": "3d839d6d-98d2-5efb-b273-8d9864bf4040",
+  "created_at": "2026-12-20T05:42:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "speed_bump",
+   "severity": {
+    "level": "high",
+    "reason": "mock: speed breaker, unmarked"
+   },
+   "confidence": {
+    "vision": 0.79,
+    "fused": 0.89
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.623958,
+    "lon": 77.219092,
+    "accuracy_m": 4.0,
+    "place_name": "Janpath"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: speed bump on Janpath, high severity, confirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Inspect within a day."
+ }
+}

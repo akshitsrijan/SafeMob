@@ -1,0 +1,118 @@
+{
+ "type": "Feature",
+ "id": "df985418-790e-53b3-9c27-2de28bf3f809",
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   77.213382,
+   28.624116
+  ]
+ },
+ "properties": {
+  "hazard_id": "df985418-790e-53b3-9c27-2de28bf3f809",
+  "hazard_class": "pothole",
+  "kind": "static",
+  "status": "confirmed",
+  "severity": {
+   "level": "low",
+   "reason": "mock: depth 18 mm"
+  },
+  "confidence": {
+   "vision": 0.69,
+   "fused": 0.79
+  },
+  "accuracy_m": 4.0,
+  "heading_deg": 213.6,
+  "imu_confirmed": true,
+  "observation_count": 1,
+  "device_count": 1,
+  "sources": [
+   "mock"
+  ],
+  "first_seen_at": "2026-12-20T15:19:00.000Z",
+  "last_seen_at": "2026-12-20T15:19:00.000Z",
+  "updated_at": "2026-12-20T15:24:00.000Z",
+  "place_name": "Sansad Marg",
+  "has_report": true,
+  "severity_rank": 14
+ },
+ "notice": "DEMONSTRATION ONLY. Every hazard, vehicle and report here is invented. Do not use this data for driving or road repair.",
+ "observations": [
+  {
+   "observation_id": "03697fc3-5397-53c1-8891-e58eff65eff8",
+   "device_id": "mock-car-01",
+   "source": "mock",
+   "detected_at": "2026-12-20T15:19:00.000Z",
+   "hazard_class": "pothole",
+   "kind": "static",
+   "confidence": {
+    "vision": 0.69,
+    "fused": 0.79
+   },
+   "severity": {
+    "level": "low",
+    "reason": "mock: depth 18 mm"
+   },
+   "position_vehicle_m": {
+    "x": 10.0,
+    "y": 0.0,
+    "z": null
+   },
+   "location": {
+    "lat": 28.624116,
+    "lon": 77.213382,
+    "accuracy_m": 4.0,
+    "method": "gps"
+   },
+   "heading_deg": 213.6,
+   "speed_mps": 8.0,
+   "evidence": {
+    "lidar_far_m": null,
+    "lidar_near_m": null,
+    "imu_z_peak_g": null,
+    "imu_confirmed": true
+   },
+   "bbox_xyxy_px": [
+    560,
+    400,
+    700,
+    440
+   ],
+   "model_version": "mock"
+  }
+ ],
+ "report": {
+  "report_id": "f9613cd6-94cb-5c1f-b236-c6795fe2bbc8",
+  "hazard_id": "df985418-790e-53b3-9c27-2de28bf3f809",
+  "created_at": "2026-12-20T15:24:00.000Z",
+  "facts": {
+   "mock": true,
+   "hazard_class": "pothole",
+   "severity": {
+    "level": "low",
+    "reason": "mock: depth 18 mm"
+   },
+   "confidence": {
+    "vision": 0.69,
+    "fused": 0.79
+   },
+   "status": "confirmed",
+   "location": {
+    "lat": 28.624116,
+    "lon": 77.213382,
+    "accuracy_m": 4.0,
+    "place_name": "Sansad Marg"
+   },
+   "evidence": {
+    "imu_confirmed": true,
+    "observation_count": 1,
+    "device_count": 1
+   }
+  },
+  "summary": "Mock report: pothole on Sansad Marg, low severity, confirmed, seen by 1 mock car.",
+  "summary_source": "template",
+  "llm_model": null,
+  "flags": [],
+  "suggested_action": "Check on the next routine visit."
+ }
+}
