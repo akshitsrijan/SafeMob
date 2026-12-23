@@ -1,0 +1,13 @@
+[project]
+name = "safemob-maps"
+version = "0.1.0"
+description = "Map configuration and cached, rate-limited reverse geocoding on OpenStreetMap data"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "httpx>=0.27", "psycopg[binary,pool]>=3.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["safemob_maps"]
