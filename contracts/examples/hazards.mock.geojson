@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "33333333-3333-4333-8333-333333333333",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.001004,
+          0.001008
+        ]
+      },
+      "properties": {
+        "hazard_id": "33333333-3333-4333-8333-333333333333",
+        "hazard_class": "pothole",
+        "kind": "static",
+        "status": "confirmed",
+        "severity": {
+          "level": "high",
+          "reason": "mock: depth 55 mm"
+        },
+        "confidence": {
+          "vision": 0.81,
+          "fused": 0.9
+        },
+        "accuracy_m": 4.0,
+        "heading_deg": 91.0,
+        "imu_confirmed": true,
+        "observation_count": 2,
+        "device_count": 2,
+        "sources": [
+          "mock"
+        ],
+        "first_seen_at": "2026-12-23T08:10:00.000Z",
+        "last_seen_at": "2026-12-23T09:00:00.000Z",
+        "updated_at": "2026-12-23T09:00:06.000Z",
+        "place_name": null,
+        "has_report": true
+      }
+    }
+  ],
+  "truncated": false,
+  "device_status": [
+    {
+      "device_id": "mock-car-01",
+      "reported_at": "2026-12-23T08:10:05.000Z",
+      "cache_backlog": 2,
+      "sensors": {
+        "camera": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_near": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_far": {
+          "status": "dead",
+          "last_reading_at": null,
+          "detail": "mock: no data"
+        },
+        "imu": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "gps": {
+          "status": "degraded",
+          "last_reading_at": "2026-12-23T08:10:04.000Z",
+          "detail": "mock: poor fix"
+        }
+      },
+      "last_seen_at": "2026-12-23T08:10:06.000Z",
+      "online": false
+    }
+  ]
+}
