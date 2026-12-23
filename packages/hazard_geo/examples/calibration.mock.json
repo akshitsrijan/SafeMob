@@ -1,0 +1,50 @@
+{
+  "_label": "MOCK. Not measured on any car. For tests and replay only. The 1.30 m height and the LiDAR angles are the assumptions in frame.scad; the camera numbers are round numbers for an imaginary lens.",
+  "calibration_status": "example_not_measured",
+  "camera": {
+    "fx_px": 1000.0, "fy_px": 1000.0, "cx_px": 640.0, "cy_px": 360.0,
+    "image_width_px": 1280, "image_height_px": 720,
+    "distortion": [0.0, 0.0, 0.0, 0.0, 0.0],
+    "focal_sigma_px": 5.0
+  },
+  "camera_mount": {
+    "height_m": 1.30, "pitch_down_deg": 3.0, "roll_deg": 0.0, "yaw_left_deg": 0.0,
+    "height_sigma_m": 0.02, "pitch_sigma_deg": 0.3, "roll_sigma_deg": 0.5, "yaw_sigma_deg": 0.5
+  },
+  "lidars": [
+    {
+      "name": "far", "x_m": 0.0, "y_m": -0.03, "z_m": 1.30,
+      "pitch_down_deg": 6.219, "yaw_left_deg": 0.0,
+      "beam_fov_deg": 2.0, "min_range_m": 0.1, "max_range_m": 12.0,
+      "height_sigma_m": 0.02, "pitch_sigma_deg": 0.3, "yaw_sigma_deg": 0.5,
+      "range_sigma_abs_m": 0.06, "range_sigma_frac": 0.01
+    },
+    {
+      "name": "near", "x_m": 0.0, "y_m": -0.03, "z_m": 1.28,
+      "pitch_down_deg": 7.071, "yaw_left_deg": 0.0,
+      "beam_fov_deg": 2.0, "min_range_m": 0.1, "max_range_m": 12.0,
+      "height_sigma_m": 0.02, "pitch_sigma_deg": 0.3, "yaw_sigma_deg": 0.5,
+      "range_sigma_abs_m": 0.06, "range_sigma_frac": 0.01
+    }
+  ],
+  "imu": {"forward_axis": "+X", "up_axis": "+Z"},
+  "errors": {
+    "bbox_sigma_px": 4.0,
+    "road_pitch_sigma_deg": 0.5,
+    "time_sync_sigma_s": 0.05,
+    "max_lidar_age_s": 0.1,
+    "gps_uere_m": 3.0,
+    "gps_sigma_without_hdop_m": 5.0,
+    "gps_velocity_sigma_mps": 0.2,
+    "antenna_x_m": 0.0, "antenna_y_m": 0.0,
+    "min_course_speed_mps": 2.0,
+    "gyro_bias_sigma_dps": 0.2,
+    "gyro_scale_sigma_frac": 0.03,
+    "max_gyro_gap_s": 0.25,
+    "unmeasured_turn_sigma_dps": 5.0,
+    "max_heading_sigma_deg": 45.0,
+    "acceleration_sigma_mps2": 1.0,
+    "gps_fresh_s": 1.0,
+    "max_dead_reckoning_s": 15.0
+  }
+}
