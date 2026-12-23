@@ -9,8 +9,8 @@ works on its own: Hermes and an LLM are both optional for reports to be stored.
 ## Before you start
 
 - Docker Engine with the Compose plugin, and Tailscale connected, on the VPS.
-- The backend running and reachable from a container on the VPS.
-- About 256 MB of free memory, which is the container's limit. Real use on the VPS has not been measured.
+- The backend running and reachable from a container on the VPS, or started here with step 2b.
+- About 256 MB of free memory, which is the container's limit, plus 384 MB if the backend runs here too. Real use on the VPS has not been measured.
 
 ## 1. Configure
 
@@ -60,6 +60,32 @@ Wants=tailscaled.service
 ```
 
 If the container is still down after a reboot, run `docker compose up -d`.
+
+### 2b. Optional: run the backend here too
+
+This needs `contracts/`, `services/backend/` and `services/maps/` from C1's branch to be merged into this checkout.
+
+```sh
+cp ../services/backend/.env.example .env.backend && chmod 600 .env.backend
+```
+
+Fill in `.env.backend`: `DATABASE_URL` and three different tokens. Its `MCP_TOKEN` goes in `BACKEND_TOKEN` in
+`deploy/.env`. In `deploy/.env`, set `BACKEND_URL=http://backend:8000` and add this line, so that every
+`docker compose` command uses both files:
+
+```sh
+COMPOSE_FILE=docker-compose.yml:docker-compose.backend.yml
+```
+
+The first command below creates tables in the database, so check `DATABASE_URL` first:
+
+```sh
+docker compose build
+docker compose run --rm --no-deps backend python -m safemob_backend.migrate
+docker compose up -d
+```
+
+The MCP server starts first and may log one failed cycle before the backend is ready. It retries by itself.
 
 ## 3. Check the installed Hermes version
 
