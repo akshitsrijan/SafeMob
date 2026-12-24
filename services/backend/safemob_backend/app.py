@@ -1,24 +1,26 @@
 import hmac
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 from uuid import UUID
 
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.responses import JSONResponse
 
 from safemob_maps import Geocoder, create_router
 
-from . import queries
+from . import insights, queries
 from .contract import Contract, load_json, parse_time
 from .db import create_pool
 from .intake import ingest
 from .place_names import PlaceNameWorker
-from .settings import Settings
+from .retention import Pruner
+from .settings import Settings, load_validation
 
 LEVELS = ("low", "medium", "high", "critical")
 STATUSES = ("unconfirmed", "confirmed", "resolved")
+DeviceId = Annotated[str, Path(max_length=100, pattern="^[A-Za-z0-9._:-]+$")]
 
 
 class GeoJSONResponse(JSONResponse):
@@ -70,12 +72,37 @@ def _bbox(text: str | None) -> list[float] | None:
     return [west, south, east, north]
 
 
+def _utc(value: datetime) -> datetime:
+    """A time without a zone is taken as UTC."""
+    try:
+        return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+    except OverflowError:
+        raise HTTPException(422, "The time is out of range") from None
+
+
+def _time_window(since: datetime | None = None, until: datetime | None = None) -> tuple[datetime, datetime]:
+    until = _utc(until) if until else datetime.now(timezone.utc)
+    try:
+        since = _utc(since) if since else until - timedelta(hours=24)
+    except OverflowError:
+        raise HTTPException(422, "The time is out of range") from None
+    if since > until:
+        raise HTTPException(422, "since must not be later than until")
+    return since, until
+
+
+Window = Annotated[tuple, Depends(_time_window)]
+
+
 def create_app(settings: Settings | None = None, geocoder_client: httpx.Client | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     contract = Contract(settings.contracts_dir)
     pool = create_pool(settings.database_url)
     geocoder = Geocoder(pool, settings.maps, geocoder_client)
     worker = PlaceNameWorker(pool, geocoder)
+    pruner = Pruner(pool, {"track_points": settings.track_retention_days,
+                           "model_runtime": settings.runtime_retention_days})
+    validation = load_validation(settings.thresholds_file)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -90,7 +117,7 @@ def create_app(settings: Settings | None = None, geocoder_client: httpx.Client |
 
     # The interactive docs are off because every endpoint must need a token.
     app = FastAPI(title="Safemob backend", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.state.pool, app.state.worker = pool, worker
+    app.state.pool, app.state.worker, app.state.pruner = pool, worker, pruner
     can_upload = _allow(settings, "device")
     can_read = _allow(settings, "app", "mcp")
     can_report = _allow(settings, "mcp")
@@ -101,7 +128,7 @@ def create_app(settings: Settings | None = None, geocoder_client: httpx.Client |
             raise HTTPException(422, problem)
 
     @app.post("/v1/observations:batch", dependencies=[can_upload])
-    def upload(body=Depends(_json_body)):
+    def upload(background: BackgroundTasks, body=Depends(_json_body)):
         check("BatchEnvelope", body)
         try:
             for item in body.get("passes", []):
@@ -110,11 +137,12 @@ def create_app(settings: Settings | None = None, geocoder_client: httpx.Client |
                 parse_time(body["device_status"]["reported_at"])
         except (ValueError, OverflowError):
             raise HTTPException(422, "passed_at or reported_at is not a real date and time") from None
-        with pool.connection() as conn:
-            results, created = ingest(conn, contract, settings.merge, body)
+        result, stored, created = ingest(pool, contract, settings.merge, body, settings.store_without_hazards)
         if created:
             worker.wake()
-        return {"results": results}
+        if stored and pruner.due():
+            background.add_task(pruner.run)  # after the answer has been sent
+        return result
 
     @app.get("/v1/hazards", dependencies=[can_read], response_class=GeoJSONResponse)
     def list_hazards(
@@ -156,12 +184,67 @@ def create_app(settings: Settings | None = None, geocoder_client: httpx.Client |
         return JSONResponse(report, 201 if is_new else 200)
 
     @app.get("/v1/devices/{device_id}/status", dependencies=[can_read])
-    def get_device_status(device_id: Annotated[str, Path(max_length=100, pattern="^[A-Za-z0-9._:-]+$")]):
+    def get_device_status(device_id: DeviceId):
         with pool.connection() as conn:
             found = queries.device_status(conn, settings.online_after_s, device_id)
         if not found:
             raise HTTPException(404, "No such device")
         return found[0]
+
+    # ----- contract 1.2 -----
+
+    @app.get("/v1/devices", dependencies=[can_read])
+    def list_devices():
+        with pool.connection() as conn:
+            return insights.list_devices(conn, settings.online_after_s)
+
+    @app.get("/v1/devices/{device_id}/track", dependencies=[can_read])
+    def get_device_track(device_id: DeviceId, window: Window, limit: Annotated[int, Query(ge=1, le=5000)] = 1000):
+        with pool.connection() as conn:
+            track = insights.device_track(conn, device_id, *window, limit)
+        if track is None:
+            raise HTTPException(404, "No such device")
+        return track
+
+    @app.get("/v1/stats", dependencies=[can_read])
+    def get_stats(window: Window, include_test: bool = False):
+        with pool.connection() as conn:
+            return insights.stats(conn, *window, include_test, settings.online_after_s)
+
+    @app.get("/v1/model/performance", dependencies=[can_read])
+    def get_model_performance(
+        window: Window,
+        device_id: Annotated[str | None, Query(max_length=100, pattern="^[A-Za-z0-9._:-]+$")] = None,
+        include_test: bool = False,
+    ):
+        with pool.connection() as conn:
+            return insights.model_performance(conn, *window, device_id, include_test, validation)
+
+    @app.post("/v1/reports", dependencies=[can_report])
+    def submit_summary_report(body=Depends(_json_body)):
+        check("SummaryReportInput", body)
+        try:
+            backwards = parse_time(body["period_since"]) > parse_time(body["period_until"])
+        except (ValueError, OverflowError):
+            raise HTTPException(422, "period_since or period_until is not a real date and time") from None
+        if backwards:
+            raise HTTPException(422, "period_since must not be later than period_until")
+        with pool.connection() as conn:
+            report, is_new = insights.store_summary_report(conn, body)
+        return JSONResponse(report, 201 if is_new else 200)
+
+    @app.get("/v1/reports", dependencies=[can_read])
+    def list_summary_reports(limit: Annotated[int, Query(ge=1, le=100)] = 20, before: datetime | None = None):
+        with pool.connection() as conn:
+            return insights.list_summary_reports(conn, limit, before and _utc(before))
+
+    @app.get("/v1/reports/{report_id}", dependencies=[can_read])
+    def get_summary_report(report_id: UUID):
+        with pool.connection() as conn:
+            report = insights.get_summary_report(conn, report_id)
+        if report is None:
+            raise HTTPException(404, "No such report")
+        return report
 
     app.include_router(create_router(geocoder, [can_read]))
     return app

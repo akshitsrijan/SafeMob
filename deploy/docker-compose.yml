@@ -5,7 +5,7 @@ services:
   mcp:
     build:
       context: ../services/mcp
-    image: safemob-mcp:1.0.0
+    image: safemob-mcp:1.2.0
     restart: unless-stopped
     env_file: .env
     environment:

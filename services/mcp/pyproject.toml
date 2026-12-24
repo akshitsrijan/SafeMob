@@ -1,6 +1,6 @@
 [project]
 name = "safemob-mcp"
-version = "1.0.0"
+version = "1.2.0"
 description = "Safemob MCP server, automatic hazard reporter and command-line tools"
 requires-python = ">=3.11"
 dependencies = [

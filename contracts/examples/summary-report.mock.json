@@ -1,0 +1,80 @@
+{
+  "report_id": "44444444-4444-4444-8444-444444444444",
+  "period_since": "2026-12-22T10:00:00.000Z",
+  "period_until": "2026-12-23T10:00:00.000Z",
+  "facts": {
+    "window": {
+      "since": "2026-12-22T10:00:00.000Z",
+      "until": "2026-12-23T10:00:00.000Z"
+    },
+    "is_mock": true,
+    "confirmed_total": 1,
+    "confirmed_truncated": false,
+    "confirmed_hazards": [
+      {
+        "hazard_id": "33333333-3333-4333-8333-333333333333",
+        "hazard_class": "pothole",
+        "severity": {
+          "level": "high",
+          "reason": "mock: depth 55 mm"
+        },
+        "confidence": {
+          "vision": 0.81,
+          "fused": 0.9
+        },
+        "lat": 0.00101,
+        "lon": 0.001,
+        "place_name": null,
+        "last_seen_at": "2026-12-23T09:00:00.000Z"
+      }
+    ],
+    "unconfirmed_total": 0,
+    "model_performance": {
+      "generated_at": "2026-12-23T10:00:00.120Z",
+      "window": {
+        "since": "2026-12-22T10:00:00.000Z",
+        "until": "2026-12-23T10:00:00.000Z"
+      },
+      "include_test": true,
+      "device_id": null,
+      "model_versions": [
+        "mock"
+      ],
+      "observations": 2,
+      "vision_confidence_avg": 0.755,
+      "fused_confidence_avg": 0.8,
+      "imu_checked": 1,
+      "imu_confirmed": 1,
+      "imu_confirmation_rate": 1.0,
+      "hazards": 1,
+      "hazards_confirmed": 1,
+      "hazard_confirmation_rate": 1.0,
+      "by_class": [
+        {
+          "hazard_class": "pothole",
+          "observations": 2,
+          "vision_confidence_avg": 0.755,
+          "imu_checked": 1,
+          "imu_confirmed": 1
+        }
+      ],
+      "runtime": {
+        "samples": 1,
+        "latest_at": "2026-12-23T08:10:05.000Z",
+        "fps_avg": null,
+        "inference_ms_avg": null,
+        "inference_ms_p95_max": null
+      },
+      "validation": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "map50": 0.5,
+        "map50_95": 0.5,
+        "note": "mock: invented figures"
+      }
+    }
+  },
+  "summary": "mock: one confirmed pothole of high severity.",
+  "summary_source": "template",
+  "llm_model": null
+}

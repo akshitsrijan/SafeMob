@@ -8,6 +8,7 @@ Addresses and tokens come from the environment or from edge/.env. See edge/.env.
 import argparse
 import os
 import signal
+import sqlite3
 import sys
 import threading
 import time
@@ -19,6 +20,7 @@ sys.path.insert(0, str(HERE.parent / "packages" / "hazard_geo"))
 from hazard_geo import classes_without_rules, load_config  # noqa: E402
 
 from .fusion import Fusion, Tuning  # noqa: E402
+from .record import ModelMeter, TrackRecorder  # noqa: E402
 from .store import Cache, Uploader  # noqa: E402
 from .stream import Stream, now_iso  # noqa: E402
 
@@ -48,6 +50,9 @@ def arguments():
     p.add_argument("--calibration", default=env("CALIBRATION", ""), help="measured calibration file")
     p.add_argument("--device-id", default=env("DEVICE_ID", "car-01"))
     p.add_argument("--backend", default=env("BACKEND_URL", ""), help="empty: keep hazards in the cache")
+    p.add_argument("--upload-without-hazards", action="store_true",
+                   default=env("UPLOAD_WITHOUT_HAZARDS", "false").strip().lower() in ("1", "true", "yes"),
+                   help="also upload the route, and the status every 30 s. Normally only hazards are sent")
     p.add_argument("--cache", default=env("CACHE_FILE", str(HERE / "cache.sqlite")))
     p.add_argument("--host", default=env("STREAM_HOST", "0.0.0.0"))
     p.add_argument("--port", type=int, default=int(env("STREAM_PORT", "8766")))
@@ -63,7 +68,8 @@ class Car:
         self.cfg = load_config(args.calibration or str(EXAMPLE_CALIBRATION))
         self.cache = Cache(args.cache)
         self.stream = Stream(args.host, args.port, os.environ["APP_TOKEN"])
-        self.uploader = Uploader(self.cache, args.backend, os.environ["DEVICE_TOKEN"], self.health) \
+        self.uploader = Uploader(self.cache, args.backend, os.environ["DEVICE_TOKEN"], self.status,
+                                 without_hazards=args.upload_without_hazards) \
             if args.backend else None
         self.lock = threading.Lock()
         self.stopping = threading.Event()
@@ -73,13 +79,17 @@ class Car:
         self.ahead_s = 0.0          # a sped-up simulation runs ahead of the clock
         self.model_name = "mock" if args.simulate else Path(args.model).stem
         self.fusion = self._new_fusion()
+        self.track = TrackRecorder(self.cache.add_track) if args.upload_without_hazards else None
+        if not args.upload_without_hazards:
+            self.cache.drop_route()
+        self.meters = None          # for the live stream and for the backend, from the moment the model runs
 
     def _new_fusion(self):
         env = os.environ.get
         tuning = Tuning(front_axle_x_m=float(env("FRONT_AXLE_X_M", "0.8")),
                         imu_min_peak_g=float(env("IMU_MIN_PEAK_G", "0.3")))
         return Fusion(self.cfg, self.args.device_id, self.model_name, self.on_live, self.on_store,
-                      self.cache.add_pass, self.args.simulate, tuning)
+                      self.cache.add_pass if self.args.upload_without_hazards else None, self.args.simulate, tuning)
 
     # ----- results -----
 
@@ -129,26 +139,52 @@ class Car:
         return {"device_id": self.args.device_id, "reported_at": seen, "cache_backlog": self.cache.backlog(),
                 "sensors": sensors}
 
+    def start_meters(self):
+        self.meters = ModelMeter(self.model_name), ModelMeter(self.model_name)
+
+    def _with_model(self, health, meter):
+        model = self.meters[meter].take(timed=not self.args.simulate) if self.meters else None
+        if model:
+            health["model"] = model
+        return health
+
+    def status(self):
+        """For the backend, called by the uploader."""
+        with self.lock:
+            health = self.health()
+        return self._with_model(health, 1)
+
     # ----- loops -----
 
     def report_loop(self):
-        n = 0
+        n, said = 0, False
         while not self.stopping.wait(0.2):
             with self.lock:
-                message = self.fusion.telemetry(time.time() + self.ahead_s)
+                now = time.time() + self.ahead_s
+                message = self.fusion.telemetry(now)
                 health = self.health() if n % 25 == 0 else None
             self.stream.send("telemetry", message)
             if health:
-                self.stream.send("health", health)
+                self.stream.send("health", self._with_model(health, 0))
             n += 1
+            if self.track is None:
+                continue
+            try:                    # after the live messages, and outside the lock
+                self.track.add(now, message)
+            except sqlite3.Error as e:
+                if not said:
+                    said = True
+                    print("The route cannot be recorded: %s" % e, flush=True)
 
     def on_reading(self, reading):
         with self.lock:
             self.fusion.add_reading(reading)
 
-    def on_frame(self, t, detections, size):
+    def on_frame(self, t, detections, size, seconds=None):
         with self.lock:
             self.fusion.add_frame(t, detections, size)
+        for meter in self.meters or ():
+            meter.add(len(detections), seconds)
         self.last_frame = time.time()
         self.frame_times = self.frame_times[-60:] + [self.last_frame]
 
@@ -172,6 +208,7 @@ class Car:
         except ImportError:
             cv2 = np = None
         size = (self.cfg.camera.image_width_px, self.cfg.camera.image_height_px)
+        self.start_meters()
         while not self.stopping.is_set():
             began = time.time()
             car, shown = Simulator(self.cfg, began), 0.0
@@ -207,6 +244,7 @@ class Car:
             self.sensors = SerialSensors(self.args.serial, self.on_reading)
             self.sensors.start()
         seq, shown, checked = 0, 0.0, False
+        self.start_meters()
         while not self.stopping.is_set():
             got = self.camera.latest(seq, 1.0)
             if got is None:
@@ -222,7 +260,7 @@ class Car:
                 missing = classes_without_rules(self.detector.names.values())
                 if missing:
                     print("No rules for these classes, they are ignored: %s" % ", ".join(missing), flush=True)
-            self.on_frame(t, detections, size)
+            self.on_frame(t, detections, size, self.detector.seconds)
             if self.stream.has_viewers() and time.time() - shown > 0.2:
                 shown = time.time()
                 self.preview(image, detections)
@@ -255,6 +293,8 @@ class Car:
                 if not self.uploader.is_alive():
                     try:                # one last try, so a short drive is complete on the map
                         self.uploader.upload_once(True)
+                        if self.args.upload_without_hazards:
+                            self.uploader.upload_track(at_once=True)
                     except OSError:
                         pass
             self.stream.stop()

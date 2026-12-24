@@ -18,9 +18,12 @@ def create_pool(database_url: str) -> ConnectionPool:
 
 
 def migrate(database_url: str) -> list[str]:
-    """Apply every migration that has not run yet, all in one transaction."""
+    """Apply every migration that has not run yet, all in one transaction.
+
+    The lock ends with the transaction and nothing is prepared, so this works through a transaction-mode pooler.
+    """
     applied = []
-    with psycopg.connect(database_url) as conn:
+    with psycopg.connect(database_url, prepare_threshold=None) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(7305001)")
         conn.execute("CREATE TABLE IF NOT EXISTS safemob_migrations "
                      "(name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())")

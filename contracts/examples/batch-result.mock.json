@@ -14,5 +14,11 @@
       "hazard_id": "33333333-3333-4333-8333-333333333333",
       "reason": null
     }
-  ]
+  ],
+  "track": {
+    "stored": 3,
+    "duplicate": 0,
+    "rejected": 0,
+    "reason": null
+  }
 }

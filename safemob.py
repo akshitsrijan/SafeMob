@@ -127,6 +127,22 @@ class LocalDatabase:
             self.run("pg_ctl", "-D", str(self.data), "-m", "fast", "-w", "stop", check=False)
 
 
+def use_local_database(demo, has_local, url, allow_url):
+    """Whether to use the local database instead of DATABASE_URL. Made-up data never goes to DATABASE_URL by itself."""
+    if not demo:
+        return not url
+    if allow_url:
+        if not url:
+            sys.exit("--use-database-url needs DATABASE_URL in .env.")
+        return False
+    if not has_local:
+        sys.exit("The demo needs a local PostgreSQL 14+ with PostGIS, and none was found in .local/pgsql or on the PATH.\n"
+                 + ("It does not use the DATABASE_URL in .env, because that would put made-up hazards in your real database.\n"
+                    "If you want that anyway, add --use-database-url." if url else
+                    "Or put the address of a database for test data in .env as DATABASE_URL and add --use-database-url."))
+    return True
+
+
 def wait_for(url, processes, seconds=60):
     end = time.time() + seconds
     while time.time() < end:
@@ -149,9 +165,13 @@ def main():
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     p.add_argument("--speedup", type=float, default=1.0, help="demo only")
+    p.add_argument("--use-database-url", action="store_true",
+                   help="demo only: store the made-up data in the database of DATABASE_URL")
     args = p.parse_args()
     values = read_env()
     demo = args.mode == "demo"
+    database, processes = LocalDatabase(), Processes()
+    local = use_local_database(demo, bool(database.bin), values.get("DATABASE_URL"), args.use_database_url)
     for port in (args.port, 8090) + ((8766,) if demo else ()):
         if not port_free(port):
             sys.exit("Port %d is in use. Is Safemob already running?" % port)
@@ -165,13 +185,11 @@ def main():
     elif args.jetson:
         env["JETSON_STREAM_URL"] = "ws://%s:8766" % args.jetson
 
-    database, processes = LocalDatabase(), Processes()
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     if hasattr(signal, "SIGBREAK"):
         signal.signal(signal.SIGBREAK, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     try:
-        # The demo always uses the local database if there is one, so that mock data stays out of Neon.
-        if demo and database.bin or not values.get("DATABASE_URL"):
+        if local:
             env["DATABASE_URL"] = database.start()
         subprocess.run([sys.executable, "-m", "safemob_backend.migrate"], env=env, check=True, cwd=ROOT)
         host = "127.0.0.1" if demo else "0.0.0.0"

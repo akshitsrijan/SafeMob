@@ -85,7 +85,7 @@ def suggested_action(facts: dict[str, Any]) -> str:
     name = facts["hazard_class"].lower()
     level = facts["severity"]["level"]
     if facts["status"] == "resolved":
-        return "No road action needed: later passes did not detect it. Keep the record."
+        return "No road action needed: it is marked as resolved. Keep the record."
     if any(word in name for word in ("pothole", "crack", "drain", "manhole")):
         action = "Inspect the road surface and arrange a repair."
     elif any(word in name for word in ("breaker", "bump", "hump")):
@@ -153,11 +153,8 @@ def llm_view(facts: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _unknown_numbers(facts: dict[str, Any], summary: str) -> list[str]:
-    # Digits inside ids and version names are not measurements.
-    newest = {k: v for k, v in facts["evidence"]["newest_observation"].items() if k not in ("observation_id", "model_version")}
-    measured = {**facts, "evidence": {**facts["evidence"], "newest_observation": newest}}
-    values = [float(n) for n in _NUMBER.findall(json.dumps(measured))]
+def numbers_not_in(source: Any, summary: str) -> list[str]:
+    values = [float(n) for n in _NUMBER.findall(json.dumps(source))]
     plain = {round(v, digits) for v in values for digits in range(4)}
     percent = plain | {round(v * 100, digits) for v in values for digits in range(3)}
     return [
@@ -167,8 +164,14 @@ def _unknown_numbers(facts: dict[str, Any], summary: str) -> list[str]:
     ]
 
 
-def check_summary(facts: dict[str, Any], text: Any) -> str:
-    """Accept a written summary only if it stays within the facts. Raises ValueError with the reason."""
+def _unknown_numbers(facts: dict[str, Any], summary: str) -> list[str]:
+    # Digits inside ids and version names are not measurements.
+    newest = {k: v for k, v in facts["evidence"]["newest_observation"].items() if k not in ("observation_id", "model_version")}
+    return numbers_not_in({**facts, "evidence": {**facts["evidence"], "newest_observation": newest}}, summary)
+
+
+def check_text(text: Any) -> str:
+    """Checks that apply to every written summary. Raises ValueError with the reason."""
     if not isinstance(text, str):
         raise ValueError("the summary is not text")
     summary = clean(text, MAX_SUMMARY + 1)
@@ -178,6 +181,12 @@ def check_summary(facts: dict[str, Any], text: Any) -> str:
         raise ValueError(f"the summary is longer than {MAX_SUMMARY} characters")
     if _LINK_OR_MARKUP.search(summary):
         raise ValueError("the summary contains a link or markup")
+    return summary
+
+
+def check_summary(facts: dict[str, Any], text: Any) -> str:
+    """Accept a written summary only if it stays within the facts. Raises ValueError with the reason."""
+    summary = check_text(text)
     level = facts["severity"]["level"]
     if not re.search(rf"\b{re.escape(level)}\b", summary, re.IGNORECASE):
         raise ValueError(f"the summary does not state the recorded severity ({level})")

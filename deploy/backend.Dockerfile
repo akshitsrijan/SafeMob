@@ -6,6 +6,8 @@ RUN pip install --no-cache-dir "uv>=0.9,<1"
 # The backend validates requests against contracts/ and finds it by this folder layout.
 WORKDIR /app
 COPY contracts ./contracts
+# Validation results for /v1/model/performance.
+COPY models/thresholds.json ./models/thresholds.json
 COPY services/maps ./services/maps
 COPY services/backend ./services/backend
 WORKDIR /app/services/backend

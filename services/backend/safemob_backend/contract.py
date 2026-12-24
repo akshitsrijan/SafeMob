@@ -15,11 +15,11 @@ class Contract:
         self._components = spec["components"]
         self._components["schemas"]["HazardObservation"] = {
             key: value for key, value in hazard.items() if key not in ("$id", "$schema")}
-        # Observations are checked one by one, so that one bad item cannot block a batch.
+        # Observations and track points are checked one by one, so that one bad item cannot block a batch.
         batch = self._components["schemas"]["ObservationBatch"]
         self._components["schemas"]["BatchEnvelope"] = {
-            **batch, "properties": {**batch["properties"],
-                                    "observations": {**batch["properties"]["observations"], "items": {}}}}
+            **batch, "properties": {**batch["properties"], **{
+                name: {**batch["properties"][name], "items": {}} for name in ("observations", "track")}}}
         self._validators = {}
 
     def problem(self, schema: str, value) -> str | None:
@@ -33,7 +33,7 @@ class Contract:
         if error:
             return f"{'/'.join(map(str, error.absolute_path)) or 'body'}: {error.message}"[:500]
         if schema == "BatchEnvelope":
-            value = {**value, "observations": []}
+            value = {**value, "observations": [], "track": []}
         return _unstorable(value)
 
 

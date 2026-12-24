@@ -23,11 +23,29 @@ The browser opens with a simulated car. Everything in it is made up and labelled
 
 ### Database
 
-Safemob needs PostgreSQL 14+ with PostGIS. It uses the first of these that it finds:
+Safemob needs PostgreSQL 14+ with PostGIS.
 
-1. `DATABASE_URL=postgresql://...` in `.env`, for example from Neon. The first start creates the tables. The demo
-   prefers a local database if there is one, so that made-up data stays out of Neon.
-2. PostgreSQL with PostGIS in `.local/pgsql`, or installed with `pg_ctl` on the PATH.
+- **Real data** (`safemob.py run`) goes to `DATABASE_URL=postgresql://...` in `.env`, for example from Neon. Each start
+  creates any tables that are missing. To look first without changing anything, run this with `DATABASE_URL` set:
+  `uv run python -m safemob_backend.check_db`
+- **The demo** (`safemob.py demo`) uses a local PostgreSQL with PostGIS, in `.local/pgsql` or with `pg_ctl` on the PATH.
+  Without one it stops, so that made-up hazards do not reach your real database. `--use-database-url` overrides this.
+
+### Web application
+
+Build it once, and again after changing `apps/web` (needs Node 20.19 or newer). Without a build, the old interface in
+`app/web` is shown. Run `npm ci` again when switching between Windows and Linux.
+
+```bash
+cd apps/web && npm ci && npm run build
+```
+
+### What is stored
+
+The database gets an entry only when a road hazard is detected: the hazard with its GPS position, sensor and model data,
+and the state of the sensors and the model at that moment. Everything else is live only. Two things follow: hazards are
+never marked "resolved" automatically, and a car that finds nothing is not a fault. To store routes and regular status
+as well, set `UPLOAD_WITHOUT_HAZARDS=true` in `edge/.env` and `STORE_WITHOUT_HAZARDS=true` in `.env`, both together.
 
 ## 2. Use the real car
 
@@ -83,7 +101,8 @@ measured", and the hazards never mix with real ones. The most important values:
 | Folder | Content |
 |---|---|
 | `safemob.py` | Starts everything on the computer |
-| `app/` | Web application and the server that joins all parts |
+| `apps/web/` | Web application (React) |
+| `app/` | The server that joins all parts, and the old interface |
 | `edge/` | Car software: sensors, camera, YOLO, fusion, cache, live stream, Pico program |
 | `models/` | Trained YOLO26m model and its confidence limits per class |
 | `packages/hazard_geo/` | Position, severity, confidence |

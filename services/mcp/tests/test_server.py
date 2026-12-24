@@ -12,7 +12,8 @@ from mock_backend import device, hazard, observation
 from safemob_mcp import cli, config
 from safemob_mcp.server import build_app
 
-TOOLS = {"list_hazards", "get_hazard", "list_unreported_hazards", "submit_report", "get_device_status", "get_system_health"}
+TOOLS = {"list_hazards", "get_hazard", "list_unreported_hazards", "submit_report", "get_device_status", "get_system_health",
+         "list_devices", "get_device_track", "get_stats", "get_model_performance", "list_summary_reports", "submit_summary_report"}
 
 
 @pytest.fixture
@@ -31,13 +32,13 @@ def with_client(url, action, mode="auto"):
 
 
 @pytest.mark.parametrize("mode", ["auto", "legacy"])
-def test_exactly_the_six_tools_for_new_and_older_clients(server, mode):
+def test_exactly_the_contract_tools_for_new_and_older_clients(server, mode):
     async def action(client):
         return (await client.list_tools()).tools
 
     tools = with_client(server, action, mode)
     assert {t.name for t in tools} == TOOLS
-    assert [t.name for t in tools if not t.annotations.read_only_hint] == ["submit_report"]
+    assert [t.name for t in tools if not t.annotations.read_only_hint] == ["submit_report", "submit_summary_report"]
 
 
 def test_authentication(server):
@@ -122,6 +123,8 @@ def test_config_defaults_and_secrets_hidden():
     assert settings.backend_token == MCP_TOKEN and settings.llm_provider == "none" and settings.reporter_enabled
     assert MCP_TOKEN not in repr(settings)
     config.load({**GOOD_ENV, "PUBLISHED_ADDRESS": "100.64.0.1"})
+    assert settings.device_heartbeats is False and settings.summary_interval_s == 3600 and settings.summary_include_test is False
+    assert config.load({**GOOD_ENV, "SUMMARY_INTERVAL_S": "0"}).summary_interval_s == 0
 
 
 @pytest.mark.parametrize(
@@ -129,6 +132,7 @@ def test_config_defaults_and_secrets_hidden():
     [
         {"MCP_TOKEN": ""}, {"MCP_TOKEN": "short"}, {"MCP_TOKEN": "<paste a long random value here>"},
         {"BACKEND_URL": ""}, {"LLM_PROVIDER": "other"}, {"LLM_PROVIDER": "openai_compatible"}, {"REPORTER_INTERVAL_S": "nan"},
+        *[{"SUMMARY_INTERVAL_S": v} for v in ("-1", "30", "90.5", "nan", "inf")], {"SUMMARY_INCLUDE_TEST": "yes"}, {"DEVICE_HEARTBEATS": "yes"},
         *[{"PUBLISHED_ADDRESS": a} for a in ("0.0.0.0", "::", "", "192.0.2.1", "10.0.0.1", "mock.invalid")],
     ],
 )

@@ -39,12 +39,40 @@ def _parser() -> argparse.ArgumentParser:
     p = tools.add_parser("get-device-status", help="one vehicle's status")
     p.add_argument("device_id")
     tools.add_parser("get-system-health", help="problems across the system")
+    tools.add_parser("list-devices", help="all vehicles")
+    p = tools.add_parser("get-device-track", help="stored positions of one vehicle, if routes are stored")
+    p.add_argument("device_id")
+    _period(p)
+    p.add_argument("--limit", type=int)
+    p = tools.add_parser("get-stats", help="counts for a period")
+    _period(p)
+    _test_data(p)
+    p = tools.add_parser("get-model-performance", help="how the vision model performed in a period")
+    _period(p)
+    p.add_argument("--device-id")
+    _test_data(p)
+    p = tools.add_parser("list-summary-reports", help="stored summary reports, newest first")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--before")
+    p = tools.add_parser("submit-summary-report", help="store a report on a period; the server builds the facts")
+    p.add_argument("--summary", help="text, or - to read it from standard input; leave out to let the server write it")
+    _period(p)
+    _test_data(p)
     return parser
+
+
+def _period(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--since", help="ISO 8601 time; default 24 hours before --until")
+    p.add_argument("--until", help="ISO 8601 time; default now")
+
+
+def _test_data(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--include-test", action="store_true", default=None, help="also count mock and replay data")
 
 
 async def _call(url: str, token: str, tool: str, arguments: dict[str, Any]) -> tuple[bool, Any]:
     headers = {"Authorization": f"Bearer {token}"}
-    async with httpx2.AsyncClient(headers=headers, timeout=60) as http:
+    async with httpx2.AsyncClient(headers=headers, timeout=120) as http:
         async with Client(streamable_http_client(url, http_client=http)) as client:
             result = await client.call_tool(tool, arguments)
     if result.is_error:

@@ -1,6 +1,7 @@
 """Tests run against a real PostGIS server named by TEST_DATABASE_URL.
 
-Each run creates a new database on that server and drops it afterwards.
+Each run CREATES a new database on that server and DROPS it afterwards, so never point it at the server that holds
+real data. Without the variable these tests are skipped.
 """
 import os
 import uuid
@@ -36,7 +37,7 @@ def database_url():
         conn.execute(f"CREATE DATABASE {name}")
     try:
         url = make_conninfo(server, dbname=name)
-        assert migrate(url) == ["0001_init.sql"]
+        assert migrate(url) == ["0001_init.sql", "0002_tracks_runtime_reports.sql"]
         yield url
     finally:
         with psycopg.connect(server, autocommit=True) as conn:
@@ -46,7 +47,8 @@ def database_url():
 @pytest.fixture
 def db(database_url):
     with psycopg.connect(database_url, autocommit=True) as conn:
-        conn.execute("TRUNCATE devices, hazards, observations, clear_passes, reports, external_hazards, geocode_cache")
+        conn.execute("TRUNCATE devices, hazards, observations, clear_passes, reports, external_hazards, geocode_cache, "
+                     "track_points, model_runtime, summary_reports")
         conn.execute("UPDATE geocode_throttle SET next_request_at = '-infinity'")
         yield conn
 
@@ -75,7 +77,8 @@ def make_client(db, database_url, nominatim):
     clients = []
 
     def make(**changes):
-        options = {"geocode_hazards": False, "maps": MapSettings(nominatim_url="http://nominatim.invalid"), **changes}
+        # The test data is old, so pruning is off unless a test turns it on. Tracks and passes are normally refused.
+        options = {"geocode_hazards": False, "store_without_hazards": True, "track_retention_days": 0, "runtime_retention_days": 0, "maps": MapSettings(nominatim_url="http://nominatim.invalid"), **changes}
         settings = Settings(database_url=database_url, device_token=TOKENS["device"], app_token=TOKENS["app"],
                             mcp_token=TOKENS["mcp"], **options)
         client = TestClient(create_app(settings, httpx.Client(transport=httpx.MockTransport(nominatim))))
@@ -117,10 +120,13 @@ def passing(device="mock-car-01", at=0.0, north_m=0.0, **changes):
 
 @pytest.fixture
 def upload(client):
+    from test_contracts import validator
+
     def send(*observations, **extra):
         response = client.post("/v1/observations:batch", headers=auth("device"),
                                json={"observations": list(observations), **extra})
         assert response.status_code == 200, response.text
+        validator("BatchResult").validate(response.json())
         return response.json()["results"]
     return send
 

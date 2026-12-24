@@ -1,11 +1,12 @@
 openapi: 3.1.0
 info:
   title: Safemob API
-  version: 1.1.0
+  version: 1.2.0
   description: |
     Contract for Safemob services. See README.md in this folder for the rules behind it.
     `x-owner` names the agent that implements each endpoint.
     `x-additive` marks optional additions that are not in section 5 of the session plan.
+    `x-since` names the contract version that added something. No mark means 1.0 or 1.1.
 servers:
   - url: http://localhost:8000
     description: Local development only
@@ -171,6 +172,180 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/devices:
+    get:
+      operationId: listDevices
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Every device with its last stored position and model speed, most recently seen first
+      responses:
+        '200':
+          description: Devices. At most the 1000 most recently seen
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeviceList' }
+              examples:
+                mock: { externalValue: examples/devices.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /v1/devices/{id}/track:
+    get:
+      operationId: getDeviceTrack
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Where a device drove, oldest point first
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
+          example: car-01
+        - $ref: '#/components/parameters/Since'
+        - $ref: '#/components/parameters/Until'
+        - name: limit
+          in: query
+          description: The newest points are returned. `truncated` is set when the window holds more.
+          schema: { type: integer, minimum: 1, maximum: 5000, default: 1000 }
+      responses:
+        '200':
+          description: Track
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeviceTrack' }
+              examples:
+                mock: { externalValue: examples/device-track.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/stats:
+    get:
+      operationId: getStats
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Counts for a dashboard
+      description: >
+        The window applies to `last_seen_at` for hazards and `detected_at` for observations. The device counts do not
+        depend on it.
+      parameters:
+        - $ref: '#/components/parameters/Since'
+        - $ref: '#/components/parameters/Until'
+        - $ref: '#/components/parameters/IncludeTest'
+      responses:
+        '200':
+          description: Counts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Stats' }
+              examples:
+                mock: { externalValue: examples/stats.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/model/performance:
+    get:
+      operationId: getModelPerformance
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: How the model did on the road, and separately on its validation set
+      description: >
+        There is no human ground truth on the road, so the confirmation rates are not accuracy.
+      parameters:
+        - $ref: '#/components/parameters/Since'
+        - $ref: '#/components/parameters/Until'
+        - name: device_id
+          in: query
+          description: Only observations and speed of this device, and hazards it has seen.
+          schema: { type: string, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
+        - $ref: '#/components/parameters/IncludeTest'
+      responses:
+        '200':
+          description: Performance
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ModelPerformance' }
+              examples:
+                mock: { externalValue: examples/model-performance.mock.json }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/reports:
+    post:
+      operationId: submitSummaryReport
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [MCP_TOKEN]
+      summary: Store a report over a period
+      description: >
+        Sending the same `report_id` again returns the stored report with 200 and changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SummaryReportInput' }
+            examples:
+              mock: { externalValue: examples/summary-report.mock.json }
+      responses:
+        '200':
+          description: This report_id was already stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SummaryReport' }
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SummaryReport' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+    get:
+      operationId: listSummaryReports
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: Summary reports, newest first
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: before
+          in: query
+          description: Only reports created before this time. For the next page, send the last `created_at`.
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Reports
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SummaryReportList' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /v1/reports/{id}:
+    get:
+      operationId: getSummaryReport
+      x-owner: C1
+      x-since: '1.2'
+      x-tokens: [APP_TOKEN, MCP_TOKEN]
+      summary: One summary report
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SummaryReport' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
   /v1/maps/reverse:
     get:
       operationId: reverseGeocode
@@ -286,6 +461,21 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    Since:
+      name: since
+      in: query
+      description: Start of the window, included. 24 hours before `until` when left out.
+      schema: { type: string, format: date-time }
+    Until:
+      name: until
+      in: query
+      description: End of the window, not included. Now when left out.
+      schema: { type: string, format: date-time }
+    IncludeTest:
+      name: include_test
+      in: query
+      description: Mock and replay data are left out unless this is true.
+      schema: { type: boolean, default: false }
   responses:
     Error:
       description: Error
@@ -310,7 +500,9 @@ components:
         observations:
           type: array
           maxItems: 200
-          description: May be empty when only device_status or passes are sent.
+          description: >
+            May be empty, but then the server normally stores nothing. See STORE_WITHOUT_HAZARDS in
+            CONTRACT-1.2.md: only hazards, and the status sent with them, reach the database.
           items: { $ref: '#/components/schemas/HazardObservation' }
         device_status:
           x-additive: true
@@ -322,8 +514,18 @@ components:
           description: >
             Points the vehicle drove over while the detector was running. The backend uses them to
             find passes that detected nothing, which is what resolves a hazard. About one point
-            every 5 m is enough. Without them, hazards are never resolved.
+            every 5 m is enough. Ignored unless the server has STORE_WITHOUT_HAZARDS=true. Without them,
+            hazards are never resolved.
           items: { $ref: '#/components/schemas/Pass' }
+        track:
+          x-additive: true
+          x-since: '1.2'
+          type: array
+          maxItems: 500
+          description: >
+            Where the vehicle drove. Ignored unless the server has STORE_WITHOUT_HAZARDS=true. Points are checked one by one, so a bad point is left out and the rest of the
+            batch is stored. The key is device_id with recorded_at, so sending a point again adds nothing.
+          items: { $ref: '#/components/schemas/TrackPoint' }
     Pass:
       type: object
       additionalProperties: false
@@ -354,6 +556,23 @@ components:
                 type: [string, 'null']
                 description: Null for rejected items, dynamic hazards and observations with no location.
               reason: { type: [string, 'null'], description: Set when rejected. }
+        track:
+          x-additive: true
+          x-since: '1.2'
+          type: object
+          description: Present when the request had a track. The device may then delete all the points it sent.
+          required: [stored, duplicate, rejected, reason]
+          properties:
+            stored: { type: integer, minimum: 0 }
+            duplicate: { type: integer, minimum: 0 }
+            rejected: { type: integer, minimum: 0 }
+            reason: { type: [string, 'null'], description: The first problem found }
+        ignored:
+          x-additive: true
+          x-since: '1.2'
+          type: array
+          description: Parts of the request that this server does not store. Sending them again changes nothing.
+          items: { enum: [device_status, passes, track] }
     HazardProperties:
       type: object
       required: [hazard_id, hazard_class, kind, status, severity, confidence, accuracy_m, heading_deg, imu_confirmed,
@@ -490,15 +709,23 @@ components:
       properties:
         device_id: { type: string, minLength: 1, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
         reported_at: { type: string, format: date-time }
-        cache_backlog: { type: [integer, 'null'], minimum: 0, maximum: 2147483647, description: Observations waiting to upload }
+        cache_backlog: { type: [integer, 'null'], minimum: 0, maximum: 2147483647, description: Observations still waiting after this upload }
         sensors: { $ref: '#/components/schemas/Sensors' }
+        model:
+          x-additive: true
+          x-since: '1.2'
+          $ref: '#/components/schemas/ModelRuntime'
     DeviceStatus:
       type: object
       required: [device_id, last_seen_at, online, reported_at, cache_backlog, sensors]
       properties:
         device_id: { type: string }
         last_seen_at: { type: string, format: date-time, description: When the backend last received anything from it }
-        online: { type: boolean, description: Seen within the configured time (default 120 s) }
+        online:
+          type: boolean
+          description: >
+            Uploaded something within the configured time (default 120 s). Cars normally upload only hazards, so false does
+            not mean that the car is off.
         reported_at: { type: [string, 'null'], format: date-time, description: Device time of the health report below }
         cache_backlog: { type: [integer, 'null'], minimum: 0 }
         sensors:
@@ -506,6 +733,264 @@ components:
             - $ref: '#/components/schemas/Sensors'
             - type: 'null'
           description: Null when the device never reported health. That means unknown, not healthy.
+    TrackPoint:
+      type: object
+      x-since: '1.2'
+      additionalProperties: false
+      required: [device_id, source, recorded_at, lat, lon, accuracy_m, method, heading_deg, speed_mps, lidar_far_m,
+        lidar_near_m, imu_z_g]
+      properties:
+        device_id: { type: string, minLength: 1, maxLength: 100, pattern: '^[A-Za-z0-9._:-]+$' }
+        source: { enum: [live, replay, mock] }
+        recorded_at: { type: string, format: date-time, description: Device time. More than a day ahead is rejected }
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lon: { type: number, minimum: -180, maximum: 180 }
+        accuracy_m: { type: number, minimum: 0, maximum: 1000000 }
+        method: { enum: [gps, dead_reckoning] }
+        heading_deg: { type: [number, 'null'], minimum: 0, maximum: 360 }
+        speed_mps: { type: [number, 'null'], minimum: -1000, maximum: 1000 }
+        lidar_far_m: { type: [number, 'null'], minimum: 0, maximum: 10000 }
+        lidar_near_m: { type: [number, 'null'], minimum: 0, maximum: 10000 }
+        imu_z_g: { type: [number, 'null'], minimum: -1000, maximum: 1000 }
+    ModelRuntime:
+      type: object
+      x-since: '1.2'
+      description: Speed of the detector over the `window_s` seconds before the report. The simulator sends null timings.
+      additionalProperties: false
+      required: [model_version, window_s, frames, detections, fps, inference_ms_avg, inference_ms_p95]
+      properties:
+        model_version: { type: string, minLength: 1, maxLength: 200 }
+        window_s: { type: number, minimum: 0, maximum: 1000000000 }
+        frames: { type: integer, minimum: 0, maximum: 2147483647, description: Frames the model has processed }
+        detections: { type: integer, minimum: 0, maximum: 2147483647, description: Boxes above the confidence limits }
+        fps: { type: [number, 'null'], minimum: 0, maximum: 1000000 }
+        inference_ms_avg: { type: [number, 'null'], minimum: 0, maximum: 1000000000 }
+        inference_ms_p95: { type: [number, 'null'], minimum: 0, maximum: 1000000000 }
+    DeviceSummary:
+      type: object
+      x-since: '1.2'
+      required: [device_id, online, last_seen_at, reported_at, cache_backlog, sensors, last_position, model]
+      properties:
+        device_id: { type: string }
+        online: { type: boolean, description: As in DeviceStatus. False does not mean that the car is off }
+        last_seen_at: { type: string, format: date-time }
+        reported_at: { type: [string, 'null'], format: date-time }
+        cache_backlog: { type: [integer, 'null'], minimum: 0 }
+        sensors:
+          oneOf:
+            - $ref: '#/components/schemas/Sensors'
+            - type: 'null'
+        last_position:
+          description: >
+            The newest stored position of the car. Without a track this is where the car was when it last saw a hazard,
+            worked out from the observation: imu_z_g is then null, and accuracy_m is that of the hazard. Null when there is
+            neither. Never show it as live.
+          oneOf:
+            - $ref: '#/components/schemas/TrackPoint'
+            - type: 'null'
+        model:
+          description: The newest stored ModelRuntime, with the time it was reported.
+          oneOf:
+            - type: object
+              additionalProperties: false
+              required: [model_version, window_s, frames, detections, fps, inference_ms_avg, inference_ms_p95, recorded_at]
+              properties:
+                model_version: { type: string }
+                window_s: { type: number, minimum: 0 }
+                frames: { type: integer, minimum: 0 }
+                detections: { type: integer, minimum: 0 }
+                fps: { type: [number, 'null'], minimum: 0 }
+                inference_ms_avg: { type: [number, 'null'], minimum: 0 }
+                inference_ms_p95: { type: [number, 'null'], minimum: 0 }
+                recorded_at: { type: string, format: date-time }
+            - type: 'null'
+    DeviceList:
+      type: object
+      x-since: '1.2'
+      required: [devices]
+      properties:
+        devices: { type: array, items: { $ref: '#/components/schemas/DeviceSummary' } }
+    DeviceTrack:
+      type: object
+      x-since: '1.2'
+      required: [device_id, points, truncated]
+      properties:
+        device_id: { type: string }
+        points: { type: array, description: Oldest first, items: { $ref: '#/components/schemas/TrackPoint' } }
+        truncated: { type: boolean }
+    TimeWindow:
+      type: object
+      x-since: '1.2'
+      required: [since, until]
+      properties:
+        since: { type: string, format: date-time }
+        until: { type: string, format: date-time }
+    Stats:
+      type: object
+      x-since: '1.2'
+      required: [window, include_test, hazards, observations_total, observations_by_hour, devices_total, devices_online]
+      properties:
+        window: { $ref: '#/components/schemas/TimeWindow' }
+        include_test: { type: boolean }
+        hazards:
+          type: object
+          required: [total, by_severity, by_status, by_class]
+          properties:
+            total: { type: integer, minimum: 0 }
+            by_severity:
+              type: object
+              required: [low, medium, high, critical]
+              additionalProperties: { type: integer, minimum: 0 }
+            by_status:
+              type: object
+              required: [unconfirmed, confirmed, resolved]
+              additionalProperties: { type: integer, minimum: 0 }
+            by_class:
+              type: array
+              description: Most frequent first
+              items:
+                type: object
+                required: [hazard_class, count]
+                properties:
+                  hazard_class: { type: string }
+                  count: { type: integer, minimum: 1 }
+        observations_total: { type: integer, minimum: 0 }
+        observations_by_hour:
+          type: array
+          description: UTC hours, oldest first. Empty hours are left out.
+          items:
+            type: object
+            required: [hour, count]
+            properties:
+              hour: { type: string, format: date-time }
+              count: { type: integer, minimum: 1 }
+        devices_total: { type: integer, minimum: 0, description: All known devices, whatever the window }
+        devices_online: { type: integer, minimum: 0 }
+    ModelPerformance:
+      type: object
+      x-since: '1.2'
+      required: [generated_at, window, include_test, device_id, model_versions, observations, vision_confidence_avg,
+        fused_confidence_avg, imu_checked, imu_confirmed, imu_confirmation_rate, hazards, hazards_confirmed,
+        hazard_confirmation_rate, by_class, runtime, validation]
+      properties:
+        generated_at: { type: string, format: date-time, description: Time of this measurement }
+        window: { $ref: '#/components/schemas/TimeWindow' }
+        include_test: { type: boolean }
+        device_id: { type: [string, 'null'] }
+        model_versions: { type: array, items: { type: string }, description: Seen in observations or speed reports }
+        observations: { type: integer, minimum: 0 }
+        vision_confidence_avg: { type: [number, 'null'], minimum: 0, maximum: 1 }
+        fused_confidence_avg: { type: [number, 'null'], minimum: 0, maximum: 1 }
+        imu_checked: { type: integer, minimum: 0, description: Observations that the IMU could check }
+        imu_confirmed: { type: integer, minimum: 0 }
+        imu_confirmation_rate: { type: [number, 'null'], minimum: 0, maximum: 1, description: Null when nothing was checked }
+        hazards: { type: integer, minimum: 0 }
+        hazards_confirmed: { type: integer, minimum: 0, description: Status is confirmed now. Resolved ones do not count }
+        hazard_confirmation_rate: { type: [number, 'null'], minimum: 0, maximum: 1 }
+        by_class:
+          type: array
+          description: Most observations first
+          items:
+            type: object
+            required: [hazard_class, observations, vision_confidence_avg, imu_checked, imu_confirmed]
+            properties:
+              hazard_class: { type: string }
+              observations: { type: integer, minimum: 1 }
+              vision_confidence_avg: { type: [number, 'null'], minimum: 0, maximum: 1 }
+              imu_checked: { type: integer, minimum: 0 }
+              imu_confirmed: { type: integer, minimum: 0 }
+        runtime:
+          type: object
+          required: [samples, latest_at, fps_avg, inference_ms_avg, inference_ms_p95_max]
+          properties:
+            samples: { type: integer, minimum: 0, description: Speed reports in the window }
+            latest_at: { type: [string, 'null'], format: date-time }
+            fps_avg: { type: [number, 'null'], minimum: 0, description: Weighted by the length of each report }
+            inference_ms_avg: { type: [number, 'null'], minimum: 0, description: Weighted by frames }
+            inference_ms_p95_max: { type: [number, 'null'], minimum: 0, description: Worst p95 of any report }
+        validation:
+          description: Measured on the validation pictures and not on the road. Null when the server has no such file.
+          oneOf:
+            - type: object
+              required: [precision, recall, map50, map50_95, note]
+              properties:
+                precision: { type: number, minimum: 0, maximum: 1 }
+                recall: { type: number, minimum: 0, maximum: 1 }
+                map50: { type: number, minimum: 0, maximum: 1 }
+                map50_95: { type: number, minimum: 0, maximum: 1 }
+                note: { type: string }
+            - type: 'null'
+    SummaryFacts:
+      type: object
+      x-since: '1.2'
+      description: Built by code from the API. Never written by the LLM.
+      required: [window, is_mock, confirmed_total, confirmed_truncated, confirmed_hazards, unconfirmed_total,
+        model_performance]
+      properties:
+        window: { $ref: '#/components/schemas/TimeWindow' }
+        is_mock: { type: boolean, description: True when any test data is included }
+        confirmed_total: { type: integer, minimum: 0 }
+        confirmed_truncated: { type: boolean, description: confirmed_hazards does not list all of them }
+        confirmed_hazards:
+          type: array
+          maxItems: 5000
+          items:
+            type: object
+            required: [hazard_id, hazard_class, severity, confidence, lat, lon, place_name, last_seen_at]
+            properties:
+              hazard_id: { type: string, format: uuid }
+              hazard_class: { type: string }
+              severity:
+                type: object
+                required: [level, reason]
+                properties:
+                  level: { $ref: '#/components/schemas/SeverityLevel' }
+                  reason: { type: string }
+              confidence:
+                type: object
+                required: [vision, fused]
+                properties:
+                  vision: { type: [number, 'null'], minimum: 0, maximum: 1 }
+                  fused: { type: [number, 'null'], minimum: 0, maximum: 1 }
+              lat: { type: number, minimum: -90, maximum: 90 }
+              lon: { type: number, minimum: -180, maximum: 180 }
+              place_name: { type: [string, 'null'] }
+              last_seen_at: { type: string, format: date-time }
+        unconfirmed_total: { type: integer, minimum: 0 }
+        model_performance: { $ref: '#/components/schemas/ModelPerformance' }
+    SummaryReportInput:
+      type: object
+      x-since: '1.2'
+      additionalProperties: false
+      required: [period_since, period_until, facts, summary, summary_source, llm_model]
+      properties:
+        report_id: { type: string, format: uuid, description: Optional. Send one so that retries are safe. }
+        period_since: { type: string, format: date-time }
+        period_until: { type: string, format: date-time, description: Not before period_since }
+        facts: { $ref: '#/components/schemas/SummaryFacts' }
+        summary: { type: string, minLength: 1, maxLength: 8000 }
+        summary_source: { enum: [llm, template] }
+        llm_model: { type: [string, 'null'], maxLength: 200 }
+    SummaryReport:
+      type: object
+      x-since: '1.2'
+      required: [report_id, created_at, period_since, period_until, facts, summary, summary_source, llm_model]
+      properties:
+        report_id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        period_since: { type: string, format: date-time }
+        period_until: { type: string, format: date-time }
+        facts: { $ref: '#/components/schemas/SummaryFacts' }
+        summary: { type: string }
+        summary_source: { enum: [llm, template] }
+        llm_model: { type: [string, 'null'] }
+    SummaryReportList:
+      type: object
+      x-since: '1.2'
+      required: [reports, truncated]
+      properties:
+        reports: { type: array, items: { $ref: '#/components/schemas/SummaryReport' } }
+        truncated: { type: boolean }
     ReverseResult:
       type: object
       required: [lat, lon, road, place_name, display_name, attribution, cached]

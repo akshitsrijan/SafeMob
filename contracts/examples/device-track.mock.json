@@ -1,0 +1,48 @@
+{
+  "device_id": "mock-car-01",
+  "points": [
+    {
+      "device_id": "mock-car-01",
+      "source": "mock",
+      "recorded_at": "2026-12-23T08:10:00.000Z",
+      "lat": 0.001,
+      "lon": 0.001,
+      "accuracy_m": 4.0,
+      "method": "gps",
+      "heading_deg": 92.0,
+      "speed_mps": 8.3,
+      "lidar_far_m": null,
+      "lidar_near_m": 10.9,
+      "imu_z_g": 1.0
+    },
+    {
+      "device_id": "mock-car-01",
+      "source": "mock",
+      "recorded_at": "2026-12-23T08:10:01.000Z",
+      "lat": 0.001,
+      "lon": 0.00107,
+      "accuracy_m": 4.0,
+      "method": "gps",
+      "heading_deg": 92.0,
+      "speed_mps": 8.3,
+      "lidar_far_m": null,
+      "lidar_near_m": 10.9,
+      "imu_z_g": 1.0
+    },
+    {
+      "device_id": "mock-car-01",
+      "source": "mock",
+      "recorded_at": "2026-12-23T08:10:02.000Z",
+      "lat": 0.001,
+      "lon": 0.00115,
+      "accuracy_m": 6.5,
+      "method": "dead_reckoning",
+      "heading_deg": 92.0,
+      "speed_mps": 8.3,
+      "lidar_far_m": null,
+      "lidar_near_m": null,
+      "imu_z_g": 1.0
+    }
+  ],
+  "truncated": false
+}

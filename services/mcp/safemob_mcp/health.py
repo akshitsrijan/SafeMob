@@ -41,6 +41,14 @@ def hazard_flags(hazard: dict[str, Any], settings: Settings) -> list[str]:
     return []
 
 
+def device_view(device: dict[str, Any], heartbeats: bool) -> dict[str, Any]:
+    """Without heartbeats a car is silent until its next hazard, so "online" and "last seen" would mislead."""
+    if heartbeats:
+        return device
+    view = {k: v for k, v in device.items() if k not in ("online", "last_seen_at")}
+    return {**view, "last_upload_at": device.get("last_seen_at")}
+
+
 class HealthMonitor:
     def __init__(self, settings: Settings):
         self._s = settings
@@ -72,19 +80,22 @@ class HealthMonitor:
         self.record_device(device)
         device_id = device["device_id"]
         problems = []
+        when = ""
+        if not self._s.device_heartbeats:
+            when = f"At the last hazard upload with a status ({clean(device.get('reported_at')) or 'time unknown'}): "
 
         def add(code: str, level: str, message: str) -> None:
             problems.append({"code": code, "level": level, "device_id": clean(device_id), "message": message})
 
-        if not device.get("online"):
+        if self._s.device_heartbeats and not device.get("online"):
             add("device_offline", "error", f"Not seen since {clean(device.get('last_seen_at'))}")
 
         backlog = device.get("cache_backlog")
         values = [value for _, value in self._backlog.get(device_id, ())]
         if len(values) == self._s.backlog_growth_samples and all(a < b for a, b in zip(values, values[1:])):
-            add("backlog_growing", "warning", f"Cache backlog rose from {values[0]} to {values[-1]}")
+            add("backlog_growing", "warning", f"{when}cache backlog rose from {values[0]} to {values[-1]}")
         if backlog is not None and backlog >= self._s.backlog_high:
-            add("backlog_high", "warning", f"{backlog} observations are waiting to upload")
+            add("backlog_high", "warning", f"{when}{backlog} observations were waiting to upload")
 
         sensors = device.get("sensors")
         if not sensors:
@@ -98,7 +109,7 @@ class HealthMonitor:
                 "dead": ("sensor_dead", "error"),
                 "degraded": ("sensor_degraded", "warning"),
             }.get(state, ("sensor_unknown", "info"))
-            add(code, level, f"Sensor {clean(name, 100)}: {clean(state)}, last reading {last}")
+            add(code, level, f"{when}sensor {clean(name, 100)}: {clean(state)}, last reading {last}")
 
         results = [result for _, result in self._comparisons.get(device_id, {}).values()]
         if repeated(results, self._s.disagreement_min_count):

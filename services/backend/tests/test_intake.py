@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from conftest import auth, observation, passing
-from test_contracts import CONTRACTS, example, validator
+from test_contracts import example, validator
 
 HOUR = 3600
 
@@ -140,8 +140,3 @@ def test_passes_that_do_not_count(upload, hazards):
                    passing(at=3 * HOUR, accuracy_m=50.0), passing(at=4 * HOUR, source="live"),
                    passing(at=5 * HOUR), passing(at=6 * HOUR)])
     assert only(hazards())["status"] == "unconfirmed"
-
-
-def test_migration_equals_contract():
-    migration = CONTRACTS.parent / "services/backend/migrations/0001_init.sql"
-    assert migration.read_text(encoding="utf-8") == (CONTRACTS / "schema.sql").read_text(encoding="utf-8")

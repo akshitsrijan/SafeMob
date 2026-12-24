@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-23T10:00:00.120Z",
+  "window": {
+    "since": "2026-12-22T10:00:00.000Z",
+    "until": "2026-12-23T10:00:00.000Z"
+  },
+  "include_test": true,
+  "device_id": null,
+  "model_versions": [
+    "mock"
+  ],
+  "observations": 2,
+  "vision_confidence_avg": 0.755,
+  "fused_confidence_avg": 0.8,
+  "imu_checked": 1,
+  "imu_confirmed": 1,
+  "imu_confirmation_rate": 1.0,
+  "hazards": 1,
+  "hazards_confirmed": 1,
+  "hazard_confirmation_rate": 1.0,
+  "by_class": [
+    {
+      "hazard_class": "pothole",
+      "observations": 2,
+      "vision_confidence_avg": 0.755,
+      "imu_checked": 1,
+      "imu_confirmed": 1
+    }
+  ],
+  "runtime": {
+    "samples": 1,
+    "latest_at": "2026-12-23T08:10:05.000Z",
+    "fps_avg": null,
+    "inference_ms_avg": null,
+    "inference_ms_p95_max": null
+  },
+  "validation": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "map50": 0.5,
+    "map50_95": 0.5,
+    "note": "mock: invented figures"
+  }
+}

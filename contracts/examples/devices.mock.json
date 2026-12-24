@@ -1,0 +1,72 @@
+{
+  "devices": [
+    {
+      "device_id": "mock-car-02",
+      "online": true,
+      "last_seen_at": "2026-12-23T09:00:02.000Z",
+      "reported_at": null,
+      "cache_backlog": null,
+      "sensors": null,
+      "last_position": null,
+      "model": null
+    },
+    {
+      "device_id": "mock-car-01",
+      "online": false,
+      "last_seen_at": "2026-12-23T08:10:06.000Z",
+      "reported_at": "2026-12-23T08:10:05.000Z",
+      "cache_backlog": 2,
+      "sensors": {
+        "camera": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_near": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "lidar_far": {
+          "status": "dead",
+          "last_reading_at": null,
+          "detail": "mock: no data"
+        },
+        "imu": {
+          "status": "ok",
+          "last_reading_at": "2026-12-23T08:10:05.000Z",
+          "detail": null
+        },
+        "gps": {
+          "status": "degraded",
+          "last_reading_at": "2026-12-23T08:10:04.000Z",
+          "detail": "mock: poor fix"
+        }
+      },
+      "last_position": {
+        "device_id": "mock-car-01",
+        "source": "mock",
+        "recorded_at": "2026-12-23T08:10:02.000Z",
+        "lat": 0.001,
+        "lon": 0.00115,
+        "accuracy_m": 6.5,
+        "method": "dead_reckoning",
+        "heading_deg": 92.0,
+        "speed_mps": 8.3,
+        "lidar_far_m": null,
+        "lidar_near_m": null,
+        "imu_z_g": 1.0
+      },
+      "model": {
+        "model_version": "mock",
+        "window_s": 30.0,
+        "frames": 300,
+        "detections": 42,
+        "fps": null,
+        "inference_ms_avg": null,
+        "inference_ms_p95": null,
+        "recorded_at": "2026-12-23T08:10:05.000Z"
+      }
+    }
+  ]
+}

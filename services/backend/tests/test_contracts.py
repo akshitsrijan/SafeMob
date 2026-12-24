@@ -42,6 +42,11 @@ def test_schemas_are_valid():
     ("device-status.mock.json", "DeviceStatus"),
     ("maps-config.mock.json", "MapConfig"),
     ("maps-reverse.mock.json", "ReverseResult"),
+    ("devices.mock.json", "DeviceList"),
+    ("device-track.mock.json", "DeviceTrack"),
+    ("stats.mock.json", "Stats"),
+    ("model-performance.mock.json", "ModelPerformance"),
+    ("summary-report.mock.json", "SummaryReportInput"),
 ])
 def test_examples_match(name, schema):
     validator(schema).validate(example(name))

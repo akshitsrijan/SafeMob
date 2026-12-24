@@ -26,6 +26,9 @@ class Settings:
     allowed_hosts: tuple[str, ...] = ()
     reporter_enabled: bool = True
     reporter_interval_s: float = 60.0
+    summary_interval_s: int = 3600  # 0 turns automatic summary reports off
+    summary_include_test: bool = False
+    device_heartbeats: bool = False  # by default cars upload only when they detect a hazard, so silence is normal
     llm_provider: str = "none"
     llm_base_url: str = ""
     llm_model: str = ""
@@ -58,6 +61,13 @@ def _number(env: Mapping[str, str], name: str, default: float, minimum: float) -
     return value
 
 
+def _flag(env: Mapping[str, str], name: str, default: str) -> bool:
+    value = env.get(name, "").strip().lower() or default
+    if value not in ("true", "false"):
+        raise ConfigError(f"{name} must be true or false")
+    return value == "true"
+
+
 def check_published_address(value: str) -> None:
     """Refuse to serve when Compose was told to publish on anything but Tailscale or loopback."""
     try:
@@ -85,9 +95,9 @@ def load(env: Mapping[str, str] | None = None) -> Settings:
     backend_url = env.get("BACKEND_URL", "").strip().rstrip("/")
     if not backend_url.startswith(("http://", "https://")):
         raise ConfigError("BACKEND_URL must be an http:// or https:// URL")
-    enabled = env.get("REPORTER_ENABLED", "").strip().lower() or "true"
-    if enabled not in ("true", "false"):
-        raise ConfigError("REPORTER_ENABLED must be true or false")
+    summary_interval = _number(env, "SUMMARY_INTERVAL_S", 3600, 0)
+    if summary_interval != 0 and not (summary_interval.is_integer() and 60 <= summary_interval <= 31 * 86400):
+        raise ConfigError("SUMMARY_INTERVAL_S must be 0 (off) or whole seconds from 60 to 2678400")
     return Settings(
         mcp_token=mcp_token,
         backend_token=_token(env, "BACKEND_TOKEN", mcp_token),
@@ -95,8 +105,11 @@ def load(env: Mapping[str, str] | None = None) -> Settings:
         host=env.get("MCP_HOST", "").strip() or "127.0.0.1",
         port=int(_number(env, "MCP_PORT", 8090, 1)),
         allowed_hosts=tuple(h.strip() for h in env.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()),
-        reporter_enabled=enabled == "true",
+        reporter_enabled=_flag(env, "REPORTER_ENABLED", "true"),
         reporter_interval_s=_number(env, "REPORTER_INTERVAL_S", 60, 1),
+        summary_interval_s=int(summary_interval),
+        summary_include_test=_flag(env, "SUMMARY_INCLUDE_TEST", "false"),
+        device_heartbeats=_flag(env, "DEVICE_HEARTBEATS", "false"),
         llm_provider=provider,
         llm_base_url=base_url,
         llm_model=model,

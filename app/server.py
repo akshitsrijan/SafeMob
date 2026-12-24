@@ -1,10 +1,11 @@
 """The Safemob application: backend API, maps and web interface on one port."""
+import mimetypes
 import os
 import sys
 from pathlib import Path
 
 from fastapi import HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,13 @@ sys.path.insert(0, str(ROOT / "packages" / "hazard_geo"))
 from hazard_geo import SEVERITY_ORDER  # noqa: E402
 from safemob_backend.app import create_app as create_backend  # noqa: E402
 from safemob_backend.settings import Settings  # noqa: E402
+
+# Windows can have another type for .js in its registry, and browsers then refuse to run the scripts.
+mimetypes.add_type("text/javascript", ".js")
+
+BUILT_WEB = ROOT / "apps" / "web" / "dist"      # made by `npm run build` in apps/web
+PLAIN_WEB = ROOT / "app" / "web"                # needs no build, used when there is none
+SCREENS = ("/dashboard", "/performance", "/reports", "/reports/{item}", "/devices", "/hazards/{item}")
 
 CSP = ("default-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https: ws: wss:; "
        "style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; frame-ancestors 'none'")
@@ -28,7 +36,9 @@ def create_app():
         response.headers["Content-Security-Policy"] = CSP
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if not request.url.path.startswith("/vendor/"):
+        if request.url.path.startswith("/assets/") and response.status_code == 200:      # the name has a hash
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif not request.url.path.startswith("/vendor/"):
             response.headers["Cache-Control"] = "no-cache"
         return response
 
@@ -50,5 +60,12 @@ def create_app():
             raise HTTPException(403, "Enter the access code")
         return JSONResponse({"token": settings.app_token})
 
-    app.mount("/", StaticFiles(directory=ROOT / "app" / "web", html=True))
+    built = (BUILT_WEB / "index.html").is_file()
+    if built:
+        # Only the screens of the web app open its page. Any other unknown address, also under /v1, stays a 404.
+        def screen():
+            return FileResponse(BUILT_WEB / "index.html")
+        for path in SCREENS:
+            app.add_api_route(path, screen, methods=["GET"])
+    app.mount("/", StaticFiles(directory=BUILT_WEB if built else PLAIN_WEB, html=True))
     return app

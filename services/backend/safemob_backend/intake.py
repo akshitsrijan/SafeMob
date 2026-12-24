@@ -1,4 +1,5 @@
 """Stores uploads and merges observations into hazards (section 6, crowd-sourcing)."""
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from psycopg.types.json import Jsonb
@@ -8,10 +9,16 @@ from .settings import MergeRules
 
 _POINT = "ST_SetSRID(ST_MakePoint(%(lon)s, %(lat)s), 4326)::geography"
 _IS_TEST = {"live": False, "replay": True, "mock": True}
+NOT_WITHOUT_HAZARD = "this server stores nothing but hazards and the status sent with them (STORE_WITHOUT_HAZARDS=false)"
+_MAX_AHEAD = timedelta(days=1)  # a point from the future would stay the last position of its device
 
 
-def ingest(conn, contract: Contract, rules: MergeRules, batch: dict) -> tuple[list[dict], bool]:
-    """Return one result per observation, and whether a new hazard was created."""
+def ingest(pool, contract: Contract, rules: MergeRules, batch: dict, without_hazards: bool) -> tuple[dict, bool, bool]:
+    """Return the contract's BatchResult, whether anything was stored, and whether a new hazard was created.
+
+    Unless without_hazards is set, only hazard observations count, and the status of a car that sent one. Anything else is
+    left out, whatever the client sends. A batch with nothing to store does not even open a connection.
+    """
     results, valid = [], []
     for index, item in enumerate(batch["observations"]):
         given_id = item.get("observation_id") if isinstance(item, dict) else None
@@ -22,18 +29,40 @@ def ingest(conn, contract: Contract, rules: MergeRules, batch: dict) -> tuple[li
             valid.append((parse_time(item["detected_at"]), index, item))
     valid.sort(key=lambda entry: entry[:2])
 
-    status = batch.get("device_status")
-    passes = batch.get("passes", [])
+    status, passes, track = batch.get("device_status"), batch.get("passes", []), batch.get("track", [])
+    ignored = []
+    if without_hazards:
+        points, track_problems = _check_track(contract, track)
+    else:
+        if status and status["device_id"] not in {item["device_id"] for _, _, item in valid}:
+            status = None
+            ignored.append("device_status")
+        ignored += [name for name, items in (("passes", passes), ("track", track)) if items]
+        passes, points, track_problems = [], [], [NOT_WITHOUT_HAZARD] * len(track)
+
+    stored, created = 0, False
+    wanted = bool(valid or status or passes or points)
+    if wanted:
+        with pool.connection() as conn:
+            stored, created = _write(conn, rules, results, valid, status, passes, points)
+    result = {"results": results}
+    if "track" in batch:
+        result["track"] = {"stored": stored, "duplicate": len(points) - stored, "rejected": len(track_problems),
+                           "reason": track_problems[0] if track_problems else None}
+    if ignored:
+        result["ignored"] = ignored
+    return result, wanted, created
+
+
+def _write(conn, rules, results, valid, status, passes, points) -> tuple[int, bool]:
+    """Store everything in one transaction. Return the number of new track points, and whether a hazard is new."""
     created = False
     with conn.transaction():
-        # Two uploads at the same moment must not create two hazards for one pothole.
-        conn.execute("SELECT pg_advisory_xact_lock(7305002)")
-        devices = {item["device_id"] for _, _, item in valid} | {p["device_id"] for p in passes}
-        if status:
-            devices.add(status["device_id"])
-        for device_id in sorted(devices):
-            conn.execute("""INSERT INTO devices (device_id) VALUES (%s)
-                            ON CONFLICT (device_id) DO UPDATE SET last_seen_at = now()""", (device_id,))
+        if valid or passes:
+            # Two uploads at the same moment must not create two hazards for one pothole.
+            conn.execute("SELECT pg_advisory_xact_lock(7305002)")
+        _touch_devices(conn, [(at, item) for at, _, item in valid] + [(parse_time(p["passed_at"]), p) for p in passes]
+                       + points, status)
         for detected_at, index, item in valid:
             outcome, hazard_id, is_new = _store(conn, rules, detected_at, item)
             created = created or is_new
@@ -44,7 +73,66 @@ def ingest(conn, contract: Contract, rules: MergeRules, batch: dict) -> tuple[li
                             WHERE device_id = %(id)s AND (reported_at IS NULL OR reported_at <= %(at)s)""",
                          {"id": status["device_id"], "at": parse_time(status["reported_at"]),
                           "backlog": status["cache_backlog"], "sensors": Jsonb(status["sensors"])})
-    return results, created
+            if "model" in status:
+                _store_runtime(conn, status)
+        return _store_track(conn, points), created
+
+
+def _check_track(contract, track) -> tuple[list[tuple[datetime, dict]], list[str]]:
+    """Return the good points with their times, and the problems of the others."""
+    points, problems = [], []
+    newest = datetime.now(timezone.utc) + _MAX_AHEAD
+    for item in track:
+        problem = contract.problem("TrackPoint", item)
+        if problem is None:
+            try:
+                at = parse_time(item["recorded_at"])
+                if at <= newest:
+                    points.append((at, item))
+                    continue
+                problem = "recorded_at: more than a day in the future"
+            except (ValueError, OverflowError):
+                problem = "recorded_at: not a real date and time"
+        problems.append(problem)
+    return points, problems
+
+
+def _touch_devices(conn, items, status):
+    """Mark every device in the upload as seen, and remember what kind of data it last sent."""
+    sources = {status["device_id"]: None} if status else {}
+    for _, item in sorted(items, key=lambda entry: entry[0]):
+        sources[item["device_id"]] = item["source"]
+    # A fixed order, so that two uploads cannot wait for each other's rows.
+    conn.execute("""INSERT INTO devices (device_id, source)
+                    SELECT * FROM unnest(%(ids)s::text[], %(sources)s::text[]) AS seen(device_id, source) ORDER BY 1
+                    ON CONFLICT (device_id) DO UPDATE
+                    SET last_seen_at = now(), source = coalesce(EXCLUDED.source, devices.source)""",
+                 {"ids": list(sources), "sources": list(sources.values())})
+
+
+def _store_runtime(conn, status):
+    conn.execute("""INSERT INTO model_runtime (device_id, recorded_at, model_version, window_s, frames, detections, fps,
+                                               inference_ms_avg, inference_ms_p95, source)
+                    SELECT device_id, %(at)s::timestamptz, %(model_version)s::text, %(window_s)s::float8,
+                           %(frames)s::integer, %(detections)s::integer, %(fps)s::float8, %(inference_ms_avg)s::float8,
+                           %(inference_ms_p95)s::float8, source
+                    FROM devices WHERE device_id = %(device_id)s
+                    ON CONFLICT (device_id, recorded_at) DO NOTHING""",
+                 {**status["model"], "device_id": status["device_id"], "at": parse_time(status["reported_at"])})
+
+
+def _store_track(conn, points) -> int:
+    """Store all points with one statement. Return how many were new."""
+    if not points:
+        return 0
+    return conn.execute(
+        """INSERT INTO track_points (device_id, recorded_at, lat, lon, accuracy_m, heading_deg, speed_mps, lidar_far_m,
+                                     lidar_near_m, imu_z_g, source, method)
+           SELECT * FROM jsonb_to_recordset(%(points)s) AS p(
+               device_id text, recorded_at timestamptz, lat float8, lon float8, accuracy_m float8, heading_deg float8,
+               speed_mps float8, lidar_far_m float8, lidar_near_m float8, imu_z_g float8, source text, method text)
+           ON CONFLICT (device_id, recorded_at) DO NOTHING""",
+        {"points": Jsonb([{**item, "recorded_at": at.isoformat()} for at, item in points])}).rowcount
 
 
 def _problem(contract, item) -> str | None:

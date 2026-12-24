@@ -78,6 +78,15 @@
           "last_reading_at": "2026-12-23T08:10:04.000Z",
           "detail": "mock: poor fix"
         }
+      },
+      "model": {
+        "model_version": "mock",
+        "window_s": 5.0,
+        "frames": 50,
+        "detections": 7,
+        "fps": null,
+        "inference_ms_avg": null,
+        "inference_ms_p95": null
       }
     }
   },

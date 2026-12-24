@@ -1,4 +1,4 @@
-"""Checks payloads against the published contract, read from the contracts-v1 tag."""
+"""Checks payloads against the published contract: 1.0 from the contracts-v1 tag, 1.2 from the working tree."""
 
 import asyncio
 import json
@@ -65,3 +65,35 @@ def test_contract_example_can_be_reported(validate):
     example = json.loads(read("examples/hazard-detail.mock.json"))
     validate("HazardDetail", example)
     assert template_summary(build_facts(example)).startswith("[mock data]")
+
+
+def test_summary_report_and_mock_answers_match_contract_1_2(backend, make_settings):
+    text = (ROOT / "contracts" / "openapi.yaml").read_text(encoding="utf-8")
+    api = yaml.safe_load(text)
+    if "SummaryReportInput" not in api["components"]["schemas"]:
+        pytest.skip("contracts/openapi.yaml is older than 1.2")
+    schema_file = json.loads((ROOT / "contracts" / "hazard.schema.json").read_text(encoding="utf-8"))
+    registry = Registry().with_resources([
+        ("openapi.yaml", Resource.from_contents(api, default_specification=DRAFT202012)),
+        ("hazard.schema.json", Resource.from_contents(schema_file)),
+    ])
+
+    def check(name, value):
+        schema = {"$ref": f"openapi.yaml#/components/schemas/{name}"}
+        Draft202012Validator(schema, registry=registry, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(value)
+
+    backend.add(hazard(), hazard([observation(imu=None)], "unconfirmed"), device())
+
+    async def go():
+        service = Service(make_settings())
+        await service.submit_summary_report(include_test=True)
+        await service.submit_summary_report("There was 1 confirmed hazard.", include_test=True)
+        check("Stats", await service.backend.stats(include_test=True))
+        check("ModelPerformance", await service.backend.model_performance())
+        await service.close()
+
+    asyncio.run(go())
+    assert len(backend.summaries) == 2
+    for stored in backend.summaries:
+        check("SummaryReport", stored)
+        check("SummaryReportInput", {k: v for k, v in stored.items() if k != "created_at"})

@@ -13,6 +13,7 @@ from referencing.jsonschema import DRAFT202012
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "edge"), str(ROOT / "packages" / "hazard_geo")]
+from app import server  # noqa: E402
 from app.server import create_app  # noqa: E402
 from hazard_geo import load_config  # noqa: E402
 from safemob_edge.fusion import Fusion  # noqa: E402
@@ -33,7 +34,8 @@ def client(monkeypatch):
     return make
 
 
-def test_pages_and_public_settings(client):
+def test_pages_and_public_settings(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "BUILT_WEB", tmp_path)      # nothing built here
     c = client()
     page = c.get("/")
     assert page.status_code == 200 and "SafeMob" in page.text and "default-src 'self'" in page.headers["content-security-policy"]
@@ -41,6 +43,25 @@ def test_pages_and_public_settings(client):
         assert c.get("/" + f).status_code == 200
     text = c.get("/app/config").text
     assert "severity_order" in text and not any(t in text for t in TOKENS.values())
+
+
+def test_built_web_app(client, monkeypatch, tmp_path):
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<title>SafeMob built</title>")
+    (tmp_path / "assets" / "index-abc.js").write_text("export {}")
+    monkeypatch.setattr(server, "BUILT_WEB", tmp_path)
+    c = client()
+    for path in ("/", "/dashboard", "/performance", "/reports", "/reports/some-id", "/devices", "/hazards/some-id"):
+        page = c.get(path)
+        assert page.status_code == 200 and "SafeMob built" in page.text, path
+        assert "default-src 'self'" in page.headers["content-security-policy"]
+        assert page.headers["cache-control"] == "no-cache"
+    script = c.get("/assets/index-abc.js")
+    assert script.headers["content-type"].startswith("text/javascript") and "immutable" in script.headers["cache-control"]
+    missing = c.get("/assets/old.js")
+    assert missing.status_code == 404 and missing.headers["cache-control"] == "no-cache"
+    for path in ("/v1/unknown", "/v1/dashboard", "/app/unknown", "/unknown", "/reports/a/b"):
+        assert c.get(path, headers={"Authorization": "Bearer " + TOKENS["APP_TOKEN"]}).status_code == 404, path
 
 
 def test_data_needs_a_token(client):

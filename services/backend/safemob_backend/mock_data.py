@@ -2,7 +2,8 @@
 
     python -m safemob_backend.mock_data --url http://localhost:8000 --lat 0.001 --lon 0.001
 
-DEVICE_TOKEN is read from the environment. Running it again creates no duplicates.
+DEVICE_TOKEN is read from the environment. Running it again creates no duplicates. One hazard becomes resolved only if the
+server has STORE_WITHOUT_HAZARDS=true, because that needs passes.
 """
 import argparse
 import os
